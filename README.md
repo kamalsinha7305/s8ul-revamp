@@ -1,6 +1,6 @@
-# S8UL: concept redesign
+# S8UL Revamp: concept redesign, v2
 
-**Live preview:** https://s8ul-concept.vercel.app
+**Live preview:** https://s8ul-revamp.vercel.app
 
 A gaming-themed, single-site redesign for S8UL that brings the live creators hub, esports, Hall of Fame and the official store together. It was built as a pitch.
 
