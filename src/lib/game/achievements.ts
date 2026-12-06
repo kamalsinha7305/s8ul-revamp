@@ -10,7 +10,8 @@ export type AchievementId =
   | "fitting-room"
   | "completionist"
   | "god-mode"
-  | "night-owl";
+  | "night-owl"
+  | "liftoff";
 
 export interface Achievement {
   id: AchievementId;
@@ -34,6 +35,7 @@ export const ACHIEVEMENTS: Record<AchievementId, Achievement> = {
   completionist: { id: "completionist", title: "Completionist", description: "Explored every section of the site", xp: 100, icon: "★" },
   "god-mode": { id: "god-mode", title: "God Mode", description: "↑ ↑ ↓ ↓ ← → ← → B A", xp: 150, icon: "⚡", secret: true },
   "night-owl": { id: "night-owl", title: "Night Owl", description: "Dropped in between midnight and 5 AM", xp: 30, icon: "☾", secret: true },
+  liftoff: { id: "liftoff", title: "Liftoff", description: "Launched the S8UL rocket from the footer", xp: 25, icon: "▲" },
 };
 
 export const SECTIONS = ["/live", "/creators", "/videos", "/esports", "/hall-of-fame", "/merch"] as const;

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CREATORS, toLite } from "@/data/creators";
 import { getCreatorsWithStats, getFeedsSafe, latestAcross } from "@/lib/youtube";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { LiveHub } from "@/components/live/LiveHub";
 
 export const metadata: Metadata = {
@@ -18,14 +18,15 @@ export default async function LivePage() {
 
   return (
     <section className="mx-auto max-w-[1400px] px-4 pt-10 sm:px-6">
-      <SectionHeading
-        as="h1"
+      <PageHeader
         code="01"
         kicker="Live hub"
-        title="Who's on air"
+        title="Who's on air."
+        mark="on air."
+        art="live"
         subtitle={`All ${creators.length} S8UL channels in one place. The list refreshes every two minutes; flip to Squad View to watch up to four streams at once.`}
       />
-      <Suspense fallback={<div className="hud aspect-video animate-pulse" />}>
+      <Suspense fallback={<div className="skeleton aspect-video rounded-[1.6rem]" />}>
         <LiveHub creators={creators.map(toLite)} latest={latest} vods={vods} officialChannelId={official.channelId} />
       </Suspense>
     </section>

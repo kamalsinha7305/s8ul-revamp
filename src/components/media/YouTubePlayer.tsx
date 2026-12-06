@@ -75,16 +75,17 @@ export const YouTubePlayer = forwardRef<
             className="object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
           />
           <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30" />
-          <span className="grid-bg absolute inset-0 opacity-40" />
-          <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3">
-            <span className="grid size-20 place-items-center bg-neon text-ink shadow-[0_0_40px_rgb(185_246_60/0.5)] transition-transform duration-300 [clip-path:polygon(25%_0,100%_0,100%_75%,75%_100%,0_100%,0_25%)] group-hover:scale-110">
-              <svg viewBox="0 0 24 24" className="ml-1 size-9" fill="currentColor" aria-hidden>
-                <path d="M8 5v14l11-7z" />
-              </svg>
+          <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4">
+            <span className="relative grid size-20 place-items-center">
+              <span className="absolute inset-0 animate-ping rounded-full bg-volt/30 [animation-duration:2.2s]" aria-hidden />
+              <span className="relative grid size-20 place-items-center rounded-full bg-volt text-night shadow-[0_0_44px_rgb(197_245_54/0.5)] transition-transform duration-300 group-hover:scale-110">
+                <svg viewBox="0 0 24 24" className="ml-1 size-9" fill="currentColor" aria-hidden>
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
             </span>
-            <span className="label !text-white">
-              {label ?? (live ? "Press start · join live" : "Press start")}
-              <span className="boot-caret">_</span>
+            <span className="hand text-2xl text-day drop-shadow-[0_2px_8px_rgb(0_0_0/0.8)]">
+              {label ?? (live ? "press start · join live" : "press start")}
             </span>
           </span>
         </button>

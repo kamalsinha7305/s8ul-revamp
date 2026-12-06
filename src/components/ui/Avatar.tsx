@@ -21,7 +21,7 @@ export function Avatar({
     <span
       className={cn(
         "relative inline-grid shrink-0 place-items-center rounded-full p-[2px]",
-        live ? "bg-live animate-live" : "bg-gradient-to-br from-neon/70 via-white/10 to-soul/70",
+        live ? "animate-live bg-live" : "bg-[conic-gradient(from_200deg,var(--color-neon),rgb(var(--fg)/0.12),var(--color-soul),rgb(var(--fg)/0.12),var(--color-neon))]",
         className,
       )}
       style={{ width: size, height: size }}
@@ -33,12 +33,12 @@ export function Avatar({
           width={size}
           height={size}
           unoptimized
-          priority={priority}
-          className="size-full rounded-full bg-panel object-cover"
+          preload={priority}
+          className="size-full rounded-full bg-panel object-cover ring-2 ring-ink"
           referrerPolicy="no-referrer"
         />
       ) : (
-        <span className="grid size-full place-items-center rounded-full bg-panel font-display text-lg font-bold text-neon">
+        <span className="grid size-full place-items-center rounded-full bg-panel font-display text-lg font-bold text-neon ring-2 ring-ink">
           {name.slice(0, 1)}
         </span>
       )}

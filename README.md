@@ -10,7 +10,7 @@ A gaming-themed, single-site redesign for S8UL that brings the live creators hub
 
 | Route | What it does |
 |---|---|
-| `/` | Boot screen, particle hero, live ticker, a **Live now** strip with a next-up countdown, network stats, latest uploads, game marquee, jersey spotlight and Hall of Fame teaser |
+| `/` | Launch-countdown boot screen, an orbit hero (the crest circled by all 16 division emblems), live ticker, a **Live now** strip with a next-up countdown, network stats, a "Six ways in" scroll tour of the site, latest uploads, an emblem marquee, jersey spotlight and Hall of Fame teaser |
 | `/live` | **Live hub**: a theater player for whoever is on air, live and scheduled lists (with calendar reminders) and the offline roster. **Squad View** watches up to 4 streams at once with one-click audio focus. |
 | `/creators` | All 31 channels as "player cards": rank, power bar, live ring, search, and filters for Live, Founders and 1M+ |
 | `/creators/[slug]` | Creator profile: banner, stats and network rank, a player that switches to the live stream automatically, recent uploads and shorts |
@@ -19,7 +19,21 @@ A gaming-themed, single-site redesign for S8UL that brings the live creators hub
 | `/esports` | EWC 2026 banner, recent title cards and 16 division cards with rosters, coaches and flags, filterable by platform |
 | `/hall-of-fame` | Trophy cabinet counters and a scroll-driven timeline of titles, awards and milestones (2018–2026), each linked to its source |
 
-**Gaming layer:** XP and levels, 12 achievements with toasts (saved in the browser), a Konami-code "God Mode" theme (↑↑↓↓←→←→BA), a crosshair cursor, synthesized UI sounds (off by default), glitch and decode text, 3D tilt cards, HUD page transitions and confetti. Everything respects *reduce motion*.
+**Rocket motif:** S8UL's line is "Same roots. New heights.", so the site is built around a launch:
+
+- the first visit opens on a 3-2-1 countdown that ends in #GAMEशुरु and a liftoff;
+- every page change rides a rocket up a curtain;
+- an altitude gauge on the right climbs from 0 to 100 km as you scroll;
+- the footer is a launch pad: press **Launch** and the rocket flies you back to the top, unlocking the "Liftoff" achievement;
+- on the 404 a lost rocket circles a planet, and the error page shows a rocket with a sputtering engine.
+
+**Animated SVG:** every game S8UL plays has its own animated emblem (a swinging airdrop for BGMI, clashing blades for MLBB, a pickaxe mid-swing for Fortnite, a chess knight making its L-shaped hop, and so on). They orbit the crest in the hero, scroll by in the marquee and mark every division. Each page header also has an animated illustration: a broadcast tower, fanning player cards, a clapperboard, a globe with a satellite, a trophy and a jersey on a swinging hanger. The emblems are original drawings, not the games' logos.
+
+**Sketch layer:** hand-drawn underlines, circles, arrows, notes and rough frames, drawn in as you scroll and inspired by notebook-style portfolios.
+
+**Gaming layer:** XP and levels, 13 achievements with toasts (saved in the browser), a Konami-code "God Mode" theme that turns the site gold (↑↑↓↓←→←→BA), a crosshair cursor, synthesized UI sounds (off by default), 3D tilt cards and confetti. Everything respects *reduce motion*: animations stop, the boot screen is skipped and the drawings appear already drawn.
+
+**Light mode:** the sun/moon button in the navbar switches the site from the night sky to a "paper" theme: notebook grid, ink-dark type, deep-lime accents and a gold that reads on white. The new theme spreads out from the button in a circle (instant with reduced motion). The choice is saved in the browser and applied before the first paint, so pages never flash the wrong theme. Dark is the default. The footer launch pad stays a night scene in both themes, and God Mode has a light version.
 
 **Reliability:** every data section has a loading state, a friendly empty state and a cached fallback, so no section ever shows a raw error. This fixes the "0 members", "404" and "Failed to retrieve clips" problems on s8ul.live today.
 
@@ -69,7 +83,8 @@ This rewrites `src/data/channels.generated.json` (channel IDs, avatars, banners,
 
 ```
 src/app/                 routes (live, creators, videos, merch, esports, hall-of-fame, api/live), icon and social card
-src/components/          layout, home, live (LiveHub, SquadView), creators, media, merch, esports, fame, fx, ui, providers
+src/components/          layout (Navbar, Footer, LaunchPad), home (OrbitHero, Playbook), live, creators, media, merch, esports, fame,
+                         brand (Rocket, GameEmblem, PageArt), sketch (doodles, rough frames), fx, ui, providers
 src/lib/                 youtube.ts, shop.ts, brand.ts, format.ts, game/ (achievements, sounds)
 src/data/                creators, esports, hall-of-fame, site config, generated channel and merch snapshots
 scripts/                 resolve-channels.mjs

@@ -1,79 +1,109 @@
-import Image from "next/image";
 import Link from "next/link";
-import { HERO_IMAGE_URL, LOGO_URL } from "@/data/site";
-import { ParticleField } from "@/components/fx/ParticleField";
-import { DecodeText } from "@/components/fx/DecodeText";
-import { Glitch } from "@/components/ui/Glitch";
+import { Starfield } from "@/components/fx/Starfield";
+import { Mark } from "@/components/sketch/Doodles";
+import { Avatar } from "@/components/ui/Avatar";
+import type { CreatorLite } from "@/lib/types";
 import { HeroLiveButton } from "./HeroLiveButton";
+import { OrbitHero, type OrbitItem } from "./OrbitHero";
 
-export function Hero({ creatorCount, divisionCount }: { creatorCount: number; divisionCount: number }) {
+const TRAJECTORY = "M8 94 C 46 92, 104 70, 154 8";
+
+/** A tiny rocket that keeps launching off the end of the headline. */
+function HeadlineRocket() {
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-6rem)] items-center overflow-hidden">
-      {/* Team photo: BMSD 2026 champions */}
-      <Image
-        src={HERO_IMAGE_URL}
-        alt="iQOO SouL lifting the Battlegrounds Mobile India Showdown 2026 trophy"
-        fill
-        priority
-        sizes="100vw"
-        className="-z-30 object-cover object-[center_30%] opacity-30 grayscale-[35%]"
-      />
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_70%_40%,transparent_0%,rgb(5_7_11/0.75)_55%,var(--color-ink)_85%)]" aria-hidden />
-      <div className="absolute inset-0 -z-20 bg-gradient-to-b from-ink/60 via-transparent to-ink" aria-hidden />
-      <div className="grid-bg absolute inset-0 -z-10 opacity-70 [transform:perspective(600px)_rotateX(55deg)_translateY(35%)_scale(2)]" aria-hidden />
-      <ParticleField className="-z-10" />
+    <svg viewBox="0 0 160 100" className="pointer-events-none absolute bottom-[0.42em] left-[calc(100%-0.1em)] hidden h-[1.05em] w-[1.7em] overflow-visible sm:block" aria-hidden>
+      <path d={TRAJECTORY} fill="none" stroke="var(--color-chalk)" strokeOpacity={0.35} strokeWidth={2} strokeDasharray="2 9" strokeLinecap="round" className="dash-flow" />
+      <g className="motion-reduce:hidden">
+        <animateMotion dur="3.8s" repeatCount="indefinite" rotate="auto" path={TRAJECTORY} keyPoints="0;1;1" keyTimes="0;0.72;1" calcMode="spline" keySplines="0.55 0 0.6 1;0 0 1 1" />
+        <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.64;0.74;1" dur="3.8s" repeatCount="indefinite" />
+        <g transform="rotate(90) scale(1.15)">
+          <path d="M-3.6 10 C -2.6 16, -1 20, 0 24 C 1 20, 2.6 16, 3.6 10 Z" fill="#ffc845" className="flicker" />
+          <path d="M-6 3 L-11 11.5 L-6 10 Z M6 3 L11 11.5 L6 10 Z" fill="var(--color-flame)" />
+          <path d="M0 -14 C 5 -9, 6 -2, 6 6 L 6 10 L -6 10 L -6 6 C -6 -2, -5 -9, 0 -14 Z" fill="var(--color-day)" stroke="#07080b" strokeWidth={1.2} strokeLinejoin="round" />
+          <path d="M0 -14 C 2.6 -11.5, 4 -9, 4.8 -7 H -4.8 C -4 -9, -2.6 -11.5, 0 -14 Z" fill="var(--color-volt)" />
+          <circle cx="0" cy="-1" r="2.4" fill="var(--color-soul)" />
+        </g>
+      </g>
+    </svg>
+  );
+}
 
-      {/* HUD readouts */}
-      <div className="label pointer-events-none absolute left-4 top-6 hidden sm:left-6 md:block" aria-hidden>
-        <span className="text-neon">●</span> sys.online <span className="mx-2 text-white/20">|</span> region: IN-MUM
-      </div>
-      <div className="label pointer-events-none absolute bottom-6 right-4 hidden text-right sm:right-6 md:block" aria-hidden>
-        19.0760° N · 72.8777° E
-        <br />
-        S8UL Gaming House, Mumbai
-      </div>
+export function Hero({
+  creatorCount,
+  divisionCount,
+  founders,
+  orbit,
+}: {
+  creatorCount: number;
+  divisionCount: number;
+  founders: CreatorLite[];
+  orbit: OrbitItem[];
+}) {
+  const names = founders.map((f) => f.name);
+  const foundedBy = names.length > 1 ? `${names.slice(0, -1).join(", ")} & ${names.at(-1)}` : names[0];
 
-      <div className="mx-auto grid w-full max-w-[1400px] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.25fr_0.75fr]">
-        <div>
-          <p className="label flex flex-wrap items-center gap-3">
-            <span className="text-neon">[00]</span>
-            <span className="h-px w-8 bg-neon/60" aria-hidden />
-            Creators · Esports · Culture
-          </p>
-          <h1 className="mt-4 font-display font-black uppercase leading-[0.8] tracking-tighter">
-            <Glitch text="S8UL" className="block text-[clamp(6rem,22vw,15rem)]" />
-            <span className="mt-3 block text-[clamp(1.6rem,4.4vw,3.4rem)] leading-none text-neon">
-              <DecodeText text="Same roots. New heights." delay={1200} />
+  return (
+    <section className="relative isolate overflow-x-clip">
+      <Starfield density={0.55} className="-z-10 opacity-70 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
+
+      <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-4 pb-24 pt-10 sm:px-6 md:pt-14 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.06fr_0.94fr] lg:gap-6 lg:pb-16">
+        <div className="relative z-10">
+          <Link
+            href="/hall-of-fame"
+            className="group inline-flex items-center gap-2.5 rounded-full bg-chalk/[0.04] py-1.5 pl-1.5 pr-4 text-sm text-text/80 shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.1)] backdrop-blur transition hover:bg-chalk/[0.07] hover:text-chalk"
+          >
+            <span className="rounded-full bg-volt px-2 py-0.5 font-mono text-[0.62rem] font-bold uppercase tracking-wider text-night">2026</span>
+            BGIS &amp; BMSD champions · PMGC Grand Finals
+            <span className="transition-transform group-hover:translate-x-0.5" aria-hidden>
+              →
+            </span>
+          </Link>
+
+          <h1 className="mt-8 font-display text-[clamp(3.2rem,8.6vw,7.3rem)] font-extrabold leading-[0.92] tracking-[-0.055em] text-chalk">
+            Same roots.
+            <br />
+            <span className="relative inline-block">
+              <Mark delay={0.7}>New heights.</Mark>
+              <HeadlineRocket />
             </span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-text/80">
+
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-text/70 md:text-xl">
             {creatorCount} creators, {divisionCount} esports divisions and a trophy cabinet that keeps growing. Watch who&apos;s live, back
             iQOO SouL, and wear the colours.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <HeroLiveButton />
             <Link href="/merch" className="btn btn-ghost">
               Shop the 2026 jersey
             </Link>
           </div>
+
+          {founders.length ? (
+            <div className="mt-11 flex items-center gap-4">
+              <span className="flex -space-x-3">
+                {founders.map((f) => (
+                  <Avatar key={f.slug} src={f.avatar} name={f.name} size={42} />
+                ))}
+              </span>
+              <p className="text-sm leading-snug text-mute">
+                Founded by <span className="text-text/90">{foundedBy}</span>
+                <br />
+                Team SouL × 8Bit Creatives · Mumbai
+              </p>
+            </div>
+          ) : null}
         </div>
 
-        {/* Mascot with orbiting HUD rings */}
-        <div className="relative mx-auto hidden aspect-square w-full max-w-[460px] lg:block" aria-hidden>
-          <div className="absolute inset-0 animate-[spin_40s_linear_infinite] rounded-full border border-dashed border-neon/25" />
-          <div className="absolute inset-8 animate-[spin_26s_linear_infinite_reverse] rounded-full border border-soul/30 [border-top-color:var(--color-neon)]" />
-          <div className="absolute inset-16 rounded-full bg-[radial-gradient(circle,rgb(185_246_60/0.25),transparent_65%)] blur-2xl" />
-          <div className="absolute inset-0 grid place-items-center animate-float">
-            <Image src={LOGO_URL} alt="" width={300} height={402} priority className="w-[62%] drop-shadow-[0_0_40px_rgb(185_246_60/0.35)]" />
-          </div>
-        </div>
+        <OrbitHero items={orbit} />
       </div>
 
-      <div className="label pointer-events-none absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2" aria-hidden>
-        scroll
-        <span className="relative block h-10 w-px overflow-hidden bg-white/10">
-          <span className="absolute inset-x-0 top-0 h-1/2 animate-scan bg-neon" />
+      <div className="label pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex" aria-hidden>
+        <span className="relative block h-8 w-5 rounded-full border border-chalk/25">
+          <span className="absolute left-1/2 top-1.5 h-1.5 w-0.5 -translate-x-1/2 animate-[nudge-y_1.6s_ease-in-out_infinite] rounded-full bg-neon" />
         </span>
+        scroll
       </div>
     </section>
   );

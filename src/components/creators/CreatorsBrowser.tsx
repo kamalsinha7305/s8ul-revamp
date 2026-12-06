@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useLive } from "@/components/providers/LiveProvider";
 import { CreatorCard, type RosterCreator } from "./CreatorCard";
-import { cn } from "@/lib/format";
+import { SketchFrame } from "@/components/sketch/SketchFrame";
+import { SearchField } from "@/components/ui/Controls";
 
 type Filter = "all" | "live" | "founders" | "million";
 
@@ -57,43 +58,34 @@ export function CreatorsBrowser({ creators }: { creators: RosterCreator[] }) {
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-2">
           {FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setFilter(f.id)}
-              aria-pressed={filter === f.id}
-              className={cn("btn !px-3.5 !py-2 !text-[0.7rem]", filter === f.id ? "btn-primary" : "btn-ghost")}
-            >
+            <button key={f.id} type="button" onClick={() => setFilter(f.id)} aria-pressed={filter === f.id} className="chip">
               {f.id === "live" && counts.live > 0 ? <span className="live-dot" /> : null}
               {f.label}
-              <span className="opacity-60">{counts[f.id]}</span>
+              <span className="chip-count">{counts[f.id]}</span>
             </button>
           ))}
         </div>
         <div className="flex gap-2">
-          <label className="relative flex-1 lg:w-72">
-            <span className="sr-only">Search creators</span>
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search the roster…"
-              className="w-full border border-edge bg-white/[0.03] px-4 py-2.5 font-hud text-sm uppercase tracking-wider placeholder:text-mute focus:border-neon focus:outline-none"
-            />
-          </label>
+          <SearchField className="flex-1 lg:w-72" label="Search creators" placeholder="Search the roster…" value={q} onChange={setQ} />
           <button
             type="button"
             onClick={() => setSort((s) => (s === "subs" ? "name" : "subs"))}
-            className="btn btn-ghost !px-3.5 !py-2 !text-[0.7rem]"
+            className="chip shrink-0"
             aria-label={`Sort by ${sort === "subs" ? "name" : "subscribers"}`}
           >
-            Sort: {sort === "subs" ? "Subs" : "A–Z"}
+            <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5" />
+            </svg>
+            {sort === "subs" ? "Subs" : "A–Z"}
           </button>
         </div>
       </div>
 
       {shown.length === 0 ? (
-        <div className="hud p-10 text-center">
-          <p className="font-display text-3xl font-bold uppercase">{filter === "live" ? "Nobody's live right now" : "No creators match"}</p>
+        <div className="card relative p-12 text-center">
+          <SketchFrame radius={20} seed="no-creators" className="text-chalk/15" />
+          <p className="hand text-3xl text-neon">{filter === "live" ? "all quiet…" : "hmm, nobody by that name"}</p>
+          <p className="mt-2 font-display text-2xl font-bold tracking-tight text-chalk">{filter === "live" ? "Nobody's live right now" : "No creators match"}</p>
           <p className="mt-2 text-mute">{filter === "live" ? "We'll show a pop-up the moment someone goes live." : "Try another name."}</p>
         </div>
       ) : (

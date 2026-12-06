@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CREATOR_BY_CHANNEL, toLite } from "@/data/creators";
 import { getCreatorsWithStats, getFeedsSafe } from "@/lib/youtube";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { VideosBrowser } from "@/components/media/VideosBrowser";
 
 export const metadata: Metadata = {
@@ -21,11 +21,12 @@ export default async function VideosPage() {
 
   return (
     <section className="mx-auto max-w-[1400px] px-4 pt-10 sm:px-6">
-      <SectionHeading
-        as="h1"
+      <PageHeader
         code="03"
         kicker="The vault"
-        title="Videos"
+        title="Videos."
+        mark="Videos."
+        art="videos"
         subtitle={
           feeds.ok
             ? `${videos.length} recent uploads from ${feeds.ok} channels, with real view counts. Click any video for theater mode.`

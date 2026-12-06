@@ -11,6 +11,8 @@ import { YouTubePlayer } from "@/components/media/YouTubePlayer";
 import { Avatar } from "@/components/ui/Avatar";
 import { LiveBadge } from "@/components/ui/LiveBadge";
 import { Countdown, TimeAgo } from "@/components/ui/TimeAgo";
+import { SketchFrame } from "@/components/sketch/SketchFrame";
+import { Segmented } from "@/components/ui/Controls";
 import { SquadView, type SquadSlot } from "./SquadView";
 import { cn, formatCompact } from "@/lib/format";
 import type { CreatorLite, FeedVideo, LiveStream, UpcomingStream } from "@/lib/types";
@@ -76,53 +78,80 @@ export function LiveHub({
   // Squad candidates: live streams first, then recent uploads so Squad View works even when nobody's live.
   const candidates: SquadSlot[] = [
     ...live.map((s) => ({ videoId: s.videoId, channelId: s.channelId, title: s.title, live: true })),
-    ...vods.map((v) => ({ videoId: v.videoId, channelId: v.channelId, title: v.title, live: false })),
+    // A live stream can also show up among the uploads; list it once.
+    ...vods.filter((v) => !live.some((s) => s.videoId === v.videoId)).map((v) => ({ videoId: v.videoId, channelId: v.channelId, title: v.title, live: false })),
   ];
 
   return (
     <div>
       {/* Control bar */}
-      <div className="mb-6 flex flex-col gap-4 border-y border-edge py-3 md:flex-row md:items-center md:justify-between">
-        <div className="flex gap-2" role="tablist" aria-label="Viewing mode">
-          {(["theater", "squad"] as const).map((m) => (
-            <button
-              key={m}
-              role="tab"
-              aria-selected={mode === m}
-              type="button"
-              onClick={() => setMode(m)}
-              className={cn("btn !px-4 !py-2 !text-[0.72rem]", mode === m ? "btn-primary" : "btn-ghost")}
-            >
-              {m === "theater" ? "▣ Theater" : `▦ Squad view${squad.length ? ` · ${squad.length}/${MAX_SQUAD}` : ""}`}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-3 font-hud text-xs uppercase tracking-[0.14em] text-mute">
+      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <Segmented
+          id="live-mode"
+          label="Viewing mode"
+          value={mode}
+          onChange={setMode}
+          options={[
+            {
+              value: "theater",
+              label: (
+                <>
+                  <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                  </svg>
+                  Theater
+                </>
+              ),
+            },
+            {
+              value: "squad",
+              label: (
+                <>
+                  <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <rect x="3" y="4" width="8" height="7" rx="2" />
+                    <rect x="13" y="4" width="8" height="7" rx="2" />
+                    <rect x="3" y="13" width="8" height="7" rx="2" />
+                    <rect x="13" y="13" width="8" height="7" rx="2" />
+                  </svg>
+                  Squad view{squad.length ? ` · ${squad.length}/${MAX_SQUAD}` : ""}
+                </>
+              ),
+            },
+          ]}
+        />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-mute">
           {loading && !status ? (
             <span className="flex items-center gap-2">
               <span className="size-2 animate-ping rounded-full bg-neon" /> Scanning {creators.length} channels…
             </span>
           ) : (
             <>
-              <span className={cn("size-2 rounded-full", live.length ? "bg-live" : "bg-white/30")} />
+              <span className={cn("size-2 rounded-full", live.length ? "animate-pulse bg-live" : "bg-chalk/30")} />
               {live.length} live · {upcoming.length} scheduled
               {status?.checkedAt ? (
                 <span className="hidden sm:inline">
                   · checked <TimeAgo iso={status.checkedAt} />
                 </span>
               ) : null}
-              {status?.mode === "page" ? <span className="hidden text-white/30 lg:inline">· page check</span> : null}
-              {status?.mode === "api" ? <span className="hidden text-white/30 lg:inline">· YouTube API</span> : null}
+              {status?.mode === "page" ? <span className="hidden text-chalk/30 lg:inline">· page check</span> : null}
+              {status?.mode === "api" ? <span className="hidden text-chalk/30 lg:inline">· YouTube API</span> : null}
             </>
           )}
-          <button type="button" onClick={refresh} className="ml-1 border border-white/15 px-2 py-1 hover:border-neon hover:text-neon" aria-label="Refresh live status">
-            ⟳
+          <button
+            type="button"
+            onClick={refresh}
+            className="group grid size-8 place-items-center rounded-full bg-chalk/[0.04] text-text/80 shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.12)] transition hover:text-neon"
+            aria-label="Refresh live status"
+          >
+            <svg viewBox="0 0 24 24" className="size-4 transition-transform duration-500 group-hover:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M20 11a8 8 0 1 0-2.3 5.6M20 4v7h-7" />
+            </svg>
           </button>
         </div>
       </div>
 
       {error && !status ? (
-        <p className="mb-6 border border-live/40 bg-live/10 p-4 text-sm">
+        <p className="mb-6 rounded-2xl bg-live/10 p-4 text-sm shadow-[inset_0_0_0_1px_rgb(255_51_82/0.35)]">
           Live check is offline right now. Showing the latest upload instead. We&apos;ll keep trying.
         </p>
       ) : null}
@@ -132,16 +161,18 @@ export function LiveHub({
           <motion.div key="theater" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
             {/* Main stage */}
             <div>
-              <div className="hud hud-lg p-2">
-                {selected ? (
-                  <YouTubePlayer videoId={selected.videoId} title={selected.title} thumbnail={selected.thumbnail} live />
-                ) : fallbackVod ? (
-                  <YouTubePlayer videoId={fallbackVod.videoId} title={fallbackVod.title} thumbnail={fallbackVod.thumbnail} label="Nobody's live · play the latest upload" />
-                ) : (
-                  <div className="grid aspect-video place-items-center text-mute">No stream to show yet.</div>
-                )}
+              <div className="card-solid relative !rounded-[1.6rem] p-2">
+                <div className="overflow-hidden rounded-[1.1rem]">
+                  {selected ? (
+                    <YouTubePlayer videoId={selected.videoId} title={selected.title} thumbnail={selected.thumbnail} live />
+                  ) : fallbackVod ? (
+                    <YouTubePlayer videoId={fallbackVod.videoId} title={fallbackVod.title} thumbnail={fallbackVod.thumbnail} label="nobody's live · play the latest upload" />
+                  ) : (
+                    <div className="grid aspect-video place-items-center text-mute">No stream to show yet.</div>
+                  )}
+                </div>
               </div>
-              <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 {selected ? (
                   <div className="flex min-w-0 items-center gap-3">
                     <Avatar src={byId.get(selected.channelId)?.avatar ?? null} name={byId.get(selected.channelId)?.name ?? ""} size={48} live />
@@ -149,19 +180,19 @@ export function LiveHub({
                       <div className="flex items-center gap-2">
                         <LiveBadge viewers={selected.viewers} size="sm" />
                         {selected.startedAt ? (
-                          <span className="font-hud text-xs text-mute">
+                          <span className="text-xs text-mute">
                             started <TimeAgo iso={selected.startedAt} />
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-1 truncate font-display text-2xl font-bold uppercase">{selected.title}</p>
+                      <p className="mt-1 truncate font-display text-2xl font-bold tracking-tight text-chalk">{selected.title}</p>
                       <p className="text-sm text-mute">{byId.get(selected.channelId)?.name}</p>
                     </div>
                   </div>
                 ) : fallbackVod ? (
                   <div className="min-w-0">
-                    <p className="label">Off air · latest upload</p>
-                    <p className="mt-1 truncate font-display text-2xl font-bold uppercase">{fallbackVod.title}</p>
+                    <p className="hand text-xl text-neon">off air · latest upload</p>
+                    <p className="mt-1 truncate font-display text-2xl font-bold tracking-tight text-chalk">{fallbackVod.title}</p>
                     <p className="text-sm text-mute">
                       {byId.get(fallbackVod.channelId)?.name} · <TimeAgo iso={fallbackVod.publishedAt} />
                     </p>
@@ -185,15 +216,16 @@ export function LiveHub({
             </div>
 
             {/* Side rail */}
-            <aside className="space-y-6">
+            <aside className="space-y-8">
               <div>
                 <p className="label mb-3 flex items-center gap-2">
                   <span className="live-dot" /> On air · {live.length}
                 </p>
                 {live.length === 0 ? (
-                  <p className="hud hud-sm p-4 text-sm text-mute">
+                  <div className="card relative p-5 text-sm text-text/65">
+                    <SketchFrame radius={20} seed="on-air" className="text-chalk/15" />
                     {loading && !status ? "Scanning channels…" : "Nobody's streaming right now. Check the schedule below, or flip through the offline roster."}
-                  </p>
+                  </div>
                 ) : (
                   <ul className="space-y-2" data-lenis-prevent>
                     {live.map((s) => {
@@ -204,15 +236,18 @@ export function LiveHub({
                           <button
                             type="button"
                             onClick={() => setPicked(s.videoId)}
-                            className={cn("flex w-full items-center gap-3 border p-2 text-left transition-colors", active ? "border-neon bg-neon/10" : "border-edge hover:border-white/30")}
+                            className={cn(
+                              "flex w-full items-center gap-3 rounded-2xl p-2 text-left transition",
+                              active ? "bg-neon/10 shadow-[inset_0_0_0_1.5px_var(--color-neon)]" : "bg-chalk/[0.03] shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.08)] hover:bg-chalk/[0.06]",
+                            )}
                           >
-                            <span className="relative aspect-video w-28 shrink-0 overflow-hidden bg-black">
+                            <span className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl bg-black">
                               <Image src={s.thumbnail} alt="" fill unoptimized className="object-cover" />
                             </span>
                             <span className="min-w-0">
-                              <span className="block truncate font-hud text-sm font-bold uppercase">{c?.name}</span>
+                              <span className="block truncate font-display text-sm font-bold text-chalk">{c?.name}</span>
                               <span className="line-clamp-2 text-xs text-mute">{s.title}</span>
-                              {s.viewers ? <span className="font-hud text-xs text-live">{formatCompact(s.viewers)} watching</span> : null}
+                              {s.viewers ? <span className="font-mono text-[0.68rem] text-live">{formatCompact(s.viewers)} watching</span> : null}
                             </span>
                           </button>
                         </li>
@@ -232,22 +267,22 @@ export function LiveHub({
                       const c = byId.get(u.channelId);
                       const cal = calendarUrl(u, c?.name ?? "S8UL");
                       return (
-                        <li key={u.videoId} className="hud hud-sm p-3">
+                        <li key={u.videoId} className="card p-3">
                           <div className="flex items-center gap-3">
                             <Avatar src={c?.avatar ?? null} name={c?.name ?? "S8UL"} size={36} />
                             <div className="min-w-0 flex-1">
-                              <p className="truncate font-hud text-sm font-bold uppercase">{c?.name}</p>
+                              <p className="truncate font-display text-sm font-bold text-chalk">{c?.name}</p>
                               <p className="truncate text-xs text-mute">{u.title}</p>
                             </div>
                             {u.scheduledFor ? (
-                              <span className="font-display text-lg font-bold text-neon">
+                              <span className="font-display text-lg font-bold tabular-nums text-neon">
                                 <Countdown iso={u.scheduledFor} />
                               </span>
                             ) : null}
                           </div>
                           {cal ? (
-                            <a href={cal} target="_blank" rel="noreferrer" className="mt-2 inline-block font-hud text-[0.65rem] uppercase tracking-[0.18em] text-mute hover:text-neon">
-                              + Add reminder to calendar
+                            <a href={cal} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs text-mute hover:text-neon">
+                              + Add a reminder to your calendar
                             </a>
                           ) : null}
                         </li>
@@ -276,17 +311,19 @@ export function LiveHub({
                         type="button"
                         disabled={added || full}
                         onClick={() => addToSquad(s)}
-                        className="flex w-full items-center gap-3 border border-edge p-2 text-left transition-colors hover:border-neon disabled:cursor-not-allowed disabled:opacity-40"
+                        className="group flex w-full items-center gap-3 rounded-2xl bg-chalk/[0.03] p-2 text-left shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.08)] transition hover:bg-chalk/[0.06] hover:shadow-[inset_0_0_0_1px_var(--color-neon)] disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <Avatar src={c?.avatar ?? null} name={c?.name ?? ""} size={34} live={s.live} />
                         <span className="min-w-0 flex-1">
-                          <span className="flex items-center gap-2 font-hud text-xs font-bold uppercase">
+                          <span className="flex items-center gap-2 font-display text-sm font-bold text-chalk">
                             {c?.name}
-                            {s.live ? <LiveBadge size="sm" /> : <span className="text-[0.6rem] text-mute">VOD</span>}
+                            {s.live ? <LiveBadge size="sm" /> : <span className="font-mono text-[0.6rem] font-normal text-mute">VOD</span>}
                           </span>
                           <span className="block truncate text-xs text-mute">{s.title}</span>
                         </span>
-                        <span className="font-hud text-sm text-neon">{added ? "✓" : "+"}</span>
+                        <span className={cn("grid size-7 place-items-center rounded-full text-sm font-bold", added ? "bg-volt text-night" : "bg-chalk/[0.06] text-neon group-hover:bg-volt group-hover:text-night")}>
+                          {added ? "✓" : "+"}
+                        </span>
                       </button>
                     </li>
                   );
@@ -298,10 +335,14 @@ export function LiveHub({
       </AnimatePresence>
 
       {/* Offline roster */}
-      <section className="mt-16">
-        <div className="mb-5 flex items-end justify-between">
-          <p className="label">Offline roster · {offline.length}</p>
-          <Link href="/creators" className="font-hud text-xs uppercase tracking-[0.16em] text-mute hover:text-neon">
+      <section className="mt-20">
+        <div className="mb-6 flex items-end justify-between">
+          <p className="kicker">
+            <span className="kicker-num">{offline.length}</span>
+            <span className="kicker-rule" aria-hidden />
+            Offline roster
+          </p>
+          <Link href="/creators" className="text-sm text-mute hover:text-neon">
             All creators →
           </Link>
         </div>
@@ -310,10 +351,13 @@ export function LiveHub({
             const last = latest[c.channelId];
             return (
               <li key={c.channelId}>
-                <Link href={`/creators/${c.slug}`} className="group flex items-center gap-3 border border-edge p-2.5 transition-colors hover:border-neon/50 hover:bg-white/[0.03]">
+                <Link
+                  href={`/creators/${c.slug}`}
+                  className="group flex items-center gap-3 rounded-2xl bg-chalk/[0.025] p-2.5 shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.07)] transition hover:-translate-y-0.5 hover:bg-chalk/[0.05]"
+                >
                   <Avatar src={c.avatar} name={c.name} size={40} className="grayscale transition group-hover:grayscale-0" />
                   <span className="min-w-0">
-                    <span className="block truncate font-hud text-xs font-bold uppercase tracking-wide group-hover:text-neon">{c.name}</span>
+                    <span className="block truncate text-sm font-semibold text-text/90 group-hover:text-neon">{c.name}</span>
                     <span className="block truncate text-[0.7rem] text-mute">{last ? <TimeAgo iso={last.publishedAt} /> : "offline"}</span>
                   </span>
                 </Link>

@@ -1,61 +1,99 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LOGO_URL, NAV, SOCIALS, STORE_URL } from "@/data/site";
+import { CREATORS } from "@/data/creators";
+import { DIVISIONS } from "@/data/esports";
+import { TITLE_COUNT } from "@/data/hall-of-fame";
+import { HASHTAG, LOGO_URL, NAV, SOCIALS, STORE_URL } from "@/data/site";
+import { GameEmblem } from "@/components/brand/GameEmblem";
+import { formatCompact } from "@/lib/format";
+import { LaunchPad } from "./LaunchPad";
+
+const FUEL = formatCompact(CREATORS.reduce((sum, c) => sum + (c.subscribers ?? 0), 0));
+
+const KONAMI = ["↑", "↑", "↓", "↓", "←", "→", "←", "→", "B", "A"];
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-edge">
-      <div className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-neon to-transparent" aria-hidden />
-      <div
-        className="text-stroke pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 select-none font-display text-[28vw] font-black uppercase leading-none tracking-tighter opacity-40"
-        aria-hidden
-      >
-        S8UL
-      </div>
-      <div className="relative mx-auto grid max-w-[1400px] gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <div className="flex items-center gap-3">
-            <Image src={LOGO_URL} alt="" width={44} height={59} />
-            <span className="font-display text-4xl font-extrabold uppercase">
-              S<span className="text-neon">8</span>UL
-            </span>
+    <footer className="relative mt-28 pb-6">
+      <LaunchPad stats={{ crew: CREATORS.length, stages: DIVISIONS.length, trophies: TITLE_COUNT, fuel: FUEL }} />
+
+      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6">
+        <div className="grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
+          <div>
+            <Link href="/" className="group inline-flex items-center gap-3" aria-label="S8UL home">
+              <Image src={LOGO_URL} alt="" width={44} height={59} className="transition-transform duration-500 group-hover:-rotate-12" />
+              <span className="font-display text-5xl font-extrabold tracking-[-0.05em] text-chalk">
+                S<span className="text-neon">8</span>UL
+              </span>
+            </Link>
+            <p className="mt-5 max-w-sm text-text/65">
+              India&apos;s home of gaming creators and champions. <span className="hand text-xl text-neon">{HASHTAG}</span>
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {SOCIALS.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm">
+                  {s.label} ↗
+                </a>
+              ))}
+            </div>
           </div>
-          <p className="mt-4 max-w-sm text-mute">India&apos;s home of gaming creators and champions. Same roots, new heights.</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {SOCIALS.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="btn btn-ghost !px-3 !py-2 !text-[0.7rem]">
-                {s.label} ↗
-              </a>
-            ))}
+
+          <nav aria-label="Footer">
+            <p className="label mb-5">Navigate</p>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3 md:grid-cols-1">
+              {NAV.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="group inline-flex items-baseline gap-2 text-lg font-medium text-text/80 transition-colors hover:text-neon">
+                    <span className="font-mono text-[0.65rem] text-mute">{n.code}</span>
+                    <span className="relative">
+                      {n.label}
+                      <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-neon transition-[width] duration-300 group-hover:w-full" aria-hidden />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <p className="label mb-5">Armory</p>
+            <a href={STORE_URL} target="_blank" rel="noreferrer" className="text-lg font-medium text-text/80 hover:text-neon">
+              s8ul.club, the official store ↗
+            </a>
+            <p className="label mb-3 mt-10">Psst, a secret</p>
+            <p className="flex flex-wrap gap-1" aria-label="Konami code: up up down down left right left right B A">
+              {KONAMI.map((k, i) => (
+                <kbd
+                  key={i}
+                  className="grid size-7 place-items-center rounded-md bg-chalk/[0.05] font-mono text-xs text-text/80 shadow-[inset_0_-2px_0_rgb(var(--fg)/0.08),inset_0_0_0_1px_rgb(var(--fg)/0.1)]"
+                >
+                  {k}
+                </kbd>
+              ))}
+            </p>
+            <p className="hand mt-3 -rotate-2 text-xl text-mute">try it anywhere on the site…</p>
           </div>
         </div>
-        <div>
-          <p className="label mb-4">Navigate</p>
-          <ul className="grid grid-cols-2 gap-2 font-hud text-sm uppercase tracking-wider md:grid-cols-1">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="text-text/80 hover:text-neon">
-                  <span className="mr-2 text-[0.65rem] text-mute">{n.code}</span>
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+
+        {/* Every division's emblem, idling in a row */}
+        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 border-y border-edge py-7 text-chalk/80" aria-label="Games S8UL competes in">
+          {DIVISIONS.map((d) => (
+            <li key={d.id} title={d.game}>
+              <GameEmblem game={d.id} accent={d.accent} className="size-9 opacity-80 transition-opacity hover:opacity-100" title={d.game} />
+            </li>
+          ))}
+        </ul>
+
+        <div className="relative overflow-hidden pt-6" aria-hidden>
+          <p className="text-outline select-none text-center font-display text-[24vw] font-extrabold leading-[0.8] tracking-[-0.06em] xl:text-[20rem]">
+            S8UL
+          </p>
         </div>
-        <div>
-          <p className="label mb-4">Armory</p>
-          <a href={STORE_URL} target="_blank" rel="noreferrer" className="font-hud uppercase tracking-wider text-text/80 hover:text-neon">
-            s8ul.club, official store ↗
-          </a>
-          <p className="label mb-3 mt-8">Secret</p>
-          <p className="font-hud text-sm text-mute">↑ ↑ ↓ ↓ ← → ← → B A</p>
-        </div>
-      </div>
-      <div className="relative border-t border-edge">
-        <p className="mx-auto max-w-[1400px] px-4 py-5 text-xs leading-relaxed text-mute sm:px-6">
+
+        <p className="mt-6 border-t border-edge pt-5 text-xs leading-relaxed text-mute">
           <b className="text-text/90">Unofficial fan-made concept redesign.</b> Not affiliated with or endorsed by S8UL. Names, logos and
           content belong to their owners. Live data from YouTube, merch from s8ul.club, achievements from Wikipedia and the news reports
-          linked in the Hall of Fame.
+          linked in the Hall of Fame. Game emblems are original drawings, not the games&apos; logos.
         </p>
       </div>
     </footer>

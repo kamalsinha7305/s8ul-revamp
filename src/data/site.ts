@@ -13,6 +13,9 @@ export const SOCIALS = [
   { label: "X", href: "https://x.com/S8ulesports" },
 ] as const;
 
+/** The tagline S8UL uses on s8ul.live ("game shuru": game on). */
+export const HASHTAG = "#GAMEशुरु";
+
 export const STORE_URL = "https://s8ul.club";
 export const LOGO_URL = "https://s8ul.club/cdn/shop/files/S8UL_allmode.png";
 export const HERO_IMAGE_URL =

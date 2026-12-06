@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { toLite } from "@/data/creators";
 import { getCreatorsWithStats, getFeedsSafe } from "@/lib/youtube";
 import { formatCompact } from "@/lib/format";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { CreatorsBrowser } from "@/components/creators/CreatorsBrowser";
 
 export const metadata: Metadata = {
@@ -22,11 +22,12 @@ export default async function CreatorsPage() {
 
   return (
     <section className="mx-auto max-w-[1400px] px-4 pt-10 sm:px-6">
-      <SectionHeading
-        as="h1"
+      <PageHeader
         code="02"
         kicker="Select your player"
-        title="The roster"
+        title="The roster."
+        mark="roster."
+        art="creators"
         subtitle={`${creators.length} channels, ${formatCompact(total)}+ combined subscribers. Founded by MortaL, 8bit Thug and 8bit Goldy.`}
       />
       <CreatorsBrowser creators={roster} />

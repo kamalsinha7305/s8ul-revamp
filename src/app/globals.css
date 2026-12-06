@@ -1,42 +1,65 @@
 @import "tailwindcss";
 
-/* ───────────────────────── Design tokens ───────────────────────── */
-@theme {
-  --color-ink: #05070b;
-  --color-panel: #0b1016;
-  --color-panel-2: #111823;
-  --color-edge: rgb(255 255 255 / 0.08);
-  --color-neon: #b9f63c;
-  --color-neon-dim: #7fae20;
-  --color-soul: #2f7bff;
-  --color-flame: #ff7a1a;
-  --color-gold: #ffc44d;
-  --color-live: #ff2e4d;
-  --color-text: #e9eef5;
-  --color-mute: #8a96a8;
+/* `light:` styles apply in the light theme only (see "Light theme" below). */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
-  --font-display: var(--font-saira), "Arial Narrow", sans-serif;
-  --font-hud: var(--font-chakra), ui-monospace, monospace;
+/* ════════════════════════════════════════════════════════════════════════
+   S8UL · "Launchpad playbook" design system
+   Ink-black tactics board, chalk sketch marks, S8UL lime as the one accent.
+   The light theme turns the board into paper; the dark values here are the default.
+   ════════════════════════════════════════════════════════════════════════ */
+@theme {
+  --color-ink: #07080b;
+  --color-ink-2: #0c0e12;
+  --color-panel: #111318;
+  --color-panel-2: #171a21;
+  --color-edge: rgb(255 255 255 / 0.09);
+  --color-chalk: #f4f1e6;
+  --color-neon: #c5f536;
+  --color-neon-dim: #8db31c;
+  --color-soul: #4a86ff;
+  --color-flame: #ff6a1f;
+  --color-gold: #ffc845;
+  --color-live: #ff3352;
+  --color-text: #e8e6de;
+  --color-mute: #8e929b;
+
+  /* The same in both themes */
+  --color-volt: #c5f536; /* lime fills with dark text on them: primary buttons, active chips, badges */
+  --color-night: #07080b; /* text on volt and flame, scrims behind video */
+  --color-day: #f4f1e6; /* text over photos and video, the rocket's hull */
+
+  --font-display: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Code", monospace;
+  --font-hand: var(--font-caveat), var(--font-kalam), "Segoe Print", cursive;
 
   --animate-marquee: marquee var(--marquee-duration, 45s) linear infinite;
+  --animate-marquee-y: marquee-y var(--marquee-duration, 30s) linear infinite;
   --animate-live: live-pulse 1.6s ease-out infinite;
   --animate-float: float 6s ease-in-out infinite;
-  --animate-scan: scan 2.4s linear infinite;
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  --animate-spin-slow: spin 28s linear infinite;
 }
 
+/* ───────────────────────── Keyframes ───────────────────────── */
 @keyframes marquee {
   to {
     transform: translateX(-50%);
   }
 }
+@keyframes marquee-y {
+  to {
+    transform: translateY(-50%);
+  }
+}
 @keyframes live-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(255 46 77 / 0.7);
+    box-shadow: 0 0 0 0 rgb(255 51 82 / 0.7);
   }
   80%,
   100% {
-    box-shadow: 0 0 0 10px rgb(255 46 77 / 0);
+    box-shadow: 0 0 0 10px rgb(255 51 82 / 0);
   }
 }
 @keyframes float {
@@ -48,80 +71,15 @@
     transform: translateY(-10px);
   }
 }
-@keyframes scan {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(100%);
-  }
-}
-@keyframes shine {
-  0% {
-    transform: translateX(-120%) skewX(-18deg);
-  }
-  60%,
-  100% {
-    transform: translateX(220%) skewX(-18deg);
-  }
-}
-@keyframes glitch-a {
+@keyframes twinkle {
   0%,
-  86%,
   100% {
-    clip-path: inset(0 0 100% 0);
-    transform: translate(0);
+    opacity: 0.25;
+    transform: scale(0.7);
   }
-  88% {
-    clip-path: inset(12% 0 58% 0);
-    transform: translate(-4px, -1px);
-  }
-  91% {
-    clip-path: inset(62% 0 8% 0);
-    transform: translate(3px, 1px);
-  }
-  94% {
-    clip-path: inset(36% 0 40% 0);
-    transform: translate(-2px, 0);
-  }
-}
-@keyframes glitch-b {
-  0%,
-  84%,
-  100% {
-    clip-path: inset(0 0 100% 0);
-    transform: translate(0);
-  }
-  87% {
-    clip-path: inset(70% 0 4% 0);
-    transform: translate(4px, 1px);
-  }
-  90% {
-    clip-path: inset(8% 0 72% 0);
-    transform: translate(-3px, -1px);
-  }
-  95% {
-    clip-path: inset(44% 0 30% 0);
-    transform: translate(2px, 0);
-  }
-}
-@keyframes boot-out {
-  0%,
-  88% {
+  50% {
     opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-@keyframes boot-bar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+    transform: scale(1.15);
   }
 }
 @keyframes blink {
@@ -129,66 +87,207 @@
     opacity: 0;
   }
 }
-@keyframes boot-line {
+@keyframes shimmer {
   to {
-    opacity: 1;
+    background-position: -200% 0;
+  }
+}
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes nudge-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+@keyframes nudge-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
   }
 }
 
-/* ───────────────────────── Base ───────────────────────── */
+/* ───────────────────────── Themes ───────────────────────── */
+/* Helpers that change with the theme. --fg is the foreground as rgb channels, for hairlines and
+   tints at any alpha: rgb(var(--fg) / 0.1). --shade colours shadows cast on the page. */
 :root {
   color-scheme: dark;
-  --hud-cut: 14px;
-  --accent: var(--color-neon);
+  --fg: 255 255 255;
+  --shade: rgb(0 0 0 / 0.9);
+  --shade-soft: rgb(0 0 0 / 0.6);
+  --scrollbar: #2b2f37;
+  --tape: rgb(244 241 230 / 0.16);
+  --grid-line: rgb(255 255 255 / 0.03);
+  --card-bg: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.012));
+  --gold-fill: #ffc845; /* gold for big shapes (stars, the trophy); --color-gold is tuned for text */
 }
 
-html {
-  background: var(--color-ink);
-  scrollbar-color: var(--color-neon-dim) var(--color-ink);
+/* Light theme: the tactics board turns to paper. Components keep their token names, so ink becomes
+   the paper and chalk the pencil, and the accents deepen until they read as text on paper.
+   Fills under dark text use volt and night, which stay put. */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f2efe6;
+  --color-ink-2: #e9e5d9;
+  --color-panel: #faf8f2;
+  --color-panel-2: #fffefa;
+  --color-edge: rgb(22 20 14 / 0.1);
+  --color-chalk: #16140f;
+  --color-neon: #437600;
+  --color-neon-dim: #5c8f0a;
+  --color-soul: #2a5fdc;
+  --color-gold: #966000;
+  --color-live: #d6143c;
+  --color-text: #2b2822;
+  --color-mute: #6d685c;
+  --fg: 22 20 14;
+  --shade: rgb(70 56 24 / 0.3);
+  --shade-soft: rgb(70 56 24 / 0.22);
+  --scrollbar: #cdc6b4;
+  --tape: rgb(226 208 160 / 0.62);
+  --grid-line: rgb(42 95 220 / 0.075);
+  --card-bg: linear-gradient(180deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.5));
+  --gold-fill: #f0b52a;
 }
 
-/* Konami "God Mode": the accent turns gold everywhere. */
-html[data-godmode] {
+/* A section can stay dark in the light theme (the launch pad is a night sky): data-theme="dark" on it
+   brings the board back. These are the @theme values again. Shadows follow the page, so --shade isn't reset. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #07080b;
+  --color-ink-2: #0c0e12;
+  --color-panel: #111318;
+  --color-panel-2: #171a21;
+  --color-edge: rgb(255 255 255 / 0.09);
+  --color-chalk: #f4f1e6;
+  --color-neon: #c5f536;
+  --color-neon-dim: #8db31c;
+  --color-soul: #4a86ff;
+  --color-gold: #ffc845;
+  --color-live: #ff3352;
+  --color-text: #e8e6de;
+  --color-mute: #8e929b;
+  --fg: 255 255 255;
+  --tape: rgb(244 241 230 / 0.16);
+  --grid-line: rgb(255 255 255 / 0.03);
+  --card-bg: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.012));
+  --gold-fill: #ffc845;
+}
+
+/* Konami "God Mode": the accent turns gold everywhere, in either theme. */
+html[data-godmode],
+html[data-godmode] [data-theme="dark"] {
   --color-neon: #ffd23f;
   --color-neon-dim: #c99a14;
   --color-soul: #ff5ec4;
+  --color-volt: #ffd23f;
+}
+html[data-godmode][data-theme="light"] {
+  --color-neon: #8f5f00;
+  --color-neon-dim: #a87400;
+  --color-soul: #c0267f;
+}
+
+/* Theme switch: the new theme spreads out from the toggle in a circle (ThemeToggle.tsx animates the
+   clip). Colour transitions are held for the switch so everything changes at once inside the circle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-switching] *:not(.tt, .tt *),
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  background: var(--color-ink);
+  scrollbar-color: var(--scrollbar) var(--color-ink);
 }
 
 body {
-  background:
-    radial-gradient(1200px 600px at 80% -10%, rgb(47 123 255 / 0.12), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgb(185 246 60 / 0.08), transparent 60%),
-    var(--color-ink);
   color: var(--color-text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--color-neon);
-  color: var(--color-ink);
+  background: var(--color-volt);
+  color: var(--color-night);
 }
 
 :focus-visible {
   outline: 2px solid var(--color-neon);
   outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* CRT scanlines + film grain over everything (purely decorative). */
-body::before,
+/* Fixed page backdrop: colour washes plus a faint graph-paper grid, like a tactics board. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 560px at 88% -12%, rgb(74 134 255 / 0.11), transparent 62%),
+    radial-gradient(900px 520px at -10% 0%, rgb(197 245 54 / 0.075), transparent 60%),
+    radial-gradient(1000px 620px at 50% 115%, rgb(255 106 31 / 0.05), transparent 60%);
+}
+/* On paper the washes are watercolour and the grid is blue, like a page from an engineer's pad. */
+[data-theme="light"] .backdrop {
+  background:
+    radial-gradient(1100px 560px at 88% -12%, rgb(42 95 220 / 0.09), transparent 62%),
+    radial-gradient(900px 520px at -10% 0%, rgb(170 220 30 / 0.16), transparent 60%),
+    radial-gradient(1000px 620px at 50% 115%, rgb(255 106 31 / 0.08), transparent 60%);
+}
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse 95% 80% at 50% 25%, black 35%, transparent 100%);
+}
+
+/* Paper grain over everything (purely decorative). */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 70;
-}
-body::before {
-  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 3px);
-}
-body::after {
-  opacity: 0.05;
+  opacity: 0.04;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+[data-theme="light"] body::after {
+  opacity: 0.07;
+  mix-blend-mode: multiply;
 }
 
 /* Lenis smooth scrolling */
@@ -203,180 +302,185 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* ───────────────────────── HUD components ───────────────────────── */
+/* ───────────────────────── Components ───────────────────────── */
 @layer components {
-  /* Angled-corner panel with a gradient hairline border (works on the diagonals too). */
-  .hud {
-    --hud-shape: polygon(
-      0 0,
-      calc(100% - var(--hud-cut)) 0,
-      100% var(--hud-cut),
-      100% 100%,
-      var(--hud-cut) 100%,
-      0 calc(100% - var(--hud-cut))
-    );
-    position: relative;
-    isolation: isolate;
-    clip-path: var(--hud-shape);
-    background: var(
-      --hud-border,
-      linear-gradient(140deg, rgb(185 246 60 / 0.45), rgb(255 255 255 / 0.07) 38%, rgb(255 255 255 / 0.05) 62%, rgb(47 123 255 / 0.4))
-    );
-  }
-  .hud::before {
-    content: "";
-    position: absolute;
-    inset: 1px;
-    z-index: -1;
-    clip-path: var(--hud-shape);
-    background: var(--hud-fill, linear-gradient(180deg, var(--color-panel-2), var(--color-panel)));
-  }
-  .hud-sm {
-    --hud-cut: 9px;
-  }
-  .hud-lg {
-    --hud-cut: 22px;
-  }
-
-  /* Corner brackets [ ] */
-  .brackets {
-    position: relative;
-  }
-  .brackets::before,
-  .brackets::after {
-    content: "";
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    border-color: var(--color-neon);
-    pointer-events: none;
-  }
-  .brackets::before {
-    top: -1px;
-    left: -1px;
-    border-top: 2px solid;
-    border-left: 2px solid;
-  }
-  .brackets::after {
-    bottom: -1px;
-    right: -1px;
-    border-bottom: 2px solid;
-    border-right: 2px solid;
-  }
-
-  /* Angled button */
-  .btn {
-    --hud-cut: 10px;
+  /* "02 — Features" section kicker */
+  .kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.8rem 1.4rem;
-    font-family: var(--font-hud);
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    font-size: 0.85rem;
-    clip-path: polygon(var(--hud-cut) 0, 100% 0, 100% calc(100% - var(--hud-cut)), calc(100% - var(--hud-cut)) 100%, 0 100%, 0 var(--hud-cut));
-    transition:
-      transform 0.2s ease,
-      background-color 0.2s ease,
-      color 0.2s ease,
-      filter 0.2s ease;
+    color: var(--color-mute);
   }
-  .btn:hover {
-    transform: translateY(-2px);
-  }
-  .btn:active {
-    transform: translateY(0) scale(0.98);
-  }
-  .btn-primary {
-    background: var(--color-neon);
-    color: var(--color-ink);
-  }
-  .btn-primary:hover {
-    filter: brightness(1.08) drop-shadow(0 0 18px rgb(185 246 60 / 0.45));
-  }
-  .btn-ghost {
-    background: rgb(255 255 255 / 0.04);
-    color: var(--color-text);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
-  }
-  .btn-ghost:hover {
-    background: rgb(255 255 255 / 0.09);
+  .kicker-num {
     color: var(--color-neon);
   }
+  .kicker-rule {
+    width: 1.6rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.45;
+  }
 
-  /* Small uppercase HUD label */
+  /* Small mono label */
   .label {
-    font-family: var(--font-hud);
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--color-mute);
   }
 
-  /* Glitching text: needs data-text equal to the content. */
-  .glitch {
+  /* Handwritten annotation */
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.8rem 1.25rem;
+    border-radius: 0.9rem;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      transform 0.18s ease,
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.2s ease,
+      filter 0.18s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-primary {
+    --btn-edge: transparent;
+    background: var(--color-volt);
+    color: var(--color-night);
+    box-shadow:
+      inset 0 0 0 1px var(--btn-edge),
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 -2px 0 rgb(0 0 0 / 0.16),
+      0 10px 28px -14px var(--color-volt);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 0 0 1px var(--btn-edge),
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 -2px 0 rgb(0 0 0 / 0.16),
+      0 14px 34px -12px var(--color-volt);
+  }
+  /* Lime on paper needs an edge to hold its shape */
+  [data-theme="light"] .btn-primary {
+    --btn-edge: rgb(60 90 0 / 0.28);
+  }
+  .btn-ghost {
+    background: rgb(var(--fg) / 0.04);
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 1px rgb(var(--fg) / 0.14);
+  }
+  .btn-ghost:hover {
+    background: rgb(var(--fg) / 0.08);
+    color: var(--color-chalk);
+    box-shadow: inset 0 0 0 1px rgb(var(--fg) / 0.28);
+  }
+  .btn-sm {
+    padding: 0.58rem 0.95rem;
+    font-size: 0.85rem;
+    border-radius: 0.7rem;
+  }
+
+  /* Filter chips */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 550;
+    color: color-mix(in oklab, var(--color-text) 78%, transparent);
+    box-shadow: inset 0 0 0 1px rgb(var(--fg) / 0.13);
+    white-space: nowrap;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .chip:hover {
+    color: var(--color-chalk);
+    box-shadow: inset 0 0 0 1px rgb(var(--fg) / 0.3);
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-selected="true"],
+  .chip[aria-current="step"],
+  .chip[aria-current="page"] {
+    background: var(--color-volt);
+    color: var(--color-night);
+    box-shadow: none;
+  }
+  .chip-count {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    opacity: 0.6;
+  }
+
+  /* Surfaces */
+  .card {
     position: relative;
-    display: inline-block;
+    border-radius: 1.25rem;
+    background: var(--card-bg);
+    box-shadow: inset 0 0 0 1px rgb(var(--fg) / 0.08);
   }
-  .glitch::before,
-  .glitch::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .glitch::before {
-    color: var(--color-soul);
-    animation: glitch-a 3.2s infinite steps(1);
-    mix-blend-mode: screen;
-  }
-  .glitch::after {
-    color: var(--color-live);
-    animation: glitch-b 3.2s infinite steps(1);
-    mix-blend-mode: screen;
-  }
-  .glitch-hover::before,
-  .glitch-hover::after {
-    animation-play-state: paused;
-    opacity: 0;
-  }
-  .glitch-hover:hover::before,
-  .glitch-hover:hover::after {
-    animation-play-state: running;
-    opacity: 1;
-    animation-duration: 0.9s;
-  }
-
-  /* Light sweep across an element */
-  .shine {
+  .card-solid {
     position: relative;
-    overflow: hidden;
-  }
-  .shine::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    width: 45%;
-    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent);
-    transform: translateX(-120%) skewX(-18deg);
-    animation: shine 4.5s ease-in-out infinite;
-    pointer-events: none;
+    border-radius: 1.25rem;
+    background: linear-gradient(180deg, var(--color-panel-2), var(--color-panel));
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--fg) / 0.08),
+      0 30px 60px -40px var(--shade);
   }
 
-  /* Neon grid floor used behind heroes */
-  .grid-bg {
-    background-image:
-      linear-gradient(rgb(185 246 60 / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(185 246 60 / 0.07) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  /* Text inputs */
+  .field {
+    width: 100%;
+    border-radius: 0.85rem;
+    background: rgb(var(--fg) / 0.035);
+    padding: 0.72rem 1rem 0.72rem 2.6rem;
+    font-size: 0.92rem;
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 1px rgb(var(--fg) / 0.12);
+    transition: box-shadow 0.18s ease;
   }
-
-  .text-stroke {
-    -webkit-text-stroke: 1px rgb(255 255 255 / 0.22);
-    color: transparent;
+  .field::placeholder {
+    color: var(--color-mute);
+  }
+  .field:focus {
+    outline: none;
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-neon),
+      0 0 0 4px color-mix(in oklab, var(--color-neon) 10%, transparent);
   }
 
   .live-dot {
@@ -393,18 +497,998 @@ html.lenis body {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* Outlined display text */
+  /* Variable fonts draw glyphs from overlapping shapes, so a plain stroke shows lines inside the
+     letters. Painting the fill over the stroke hides those; the stroke is doubled to make up for it. */
+  .text-outline {
+    -webkit-text-stroke: 3px rgb(var(--fg) / 0.22);
+    color: var(--outline-fill, var(--color-ink));
+    paint-order: stroke fill;
+  }
+  /* A pencil line on paper needs more weight than chalk on the board to read the same */
+  [data-theme="light"] .text-outline {
+    -webkit-text-stroke-color: rgb(var(--fg) / 0.4);
+  }
+
+  /* A strip of masking tape (sketchbook polaroids) */
+  .tape {
+    position: absolute;
+    width: 92px;
+    height: 26px;
+    background: var(--tape);
+    backdrop-filter: blur(2px);
+    clip-path: polygon(3% 0, 97% 6%, 100% 48%, 97% 100%, 2% 94%, 0 52%);
+    z-index: 2;
+  }
+
+  /* Hatched fill, like a pen sketch */
+  .hatch {
+    background-image: repeating-linear-gradient(-55deg, currentColor 0 1.6px, transparent 1.6px 5px);
+  }
+
+  /* Wobbly edges via the global #rough SVG filter */
+  .rough {
+    filter: url(#rough);
+  }
+
+  /* A loading placeholder */
+  .skeleton {
+    background: linear-gradient(90deg, rgb(var(--fg) / 0.035), rgb(var(--fg) / 0.085), rgb(var(--fg) / 0.035));
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  .caret {
+    animation: blink 0.9s steps(1) infinite;
+  }
+
+  /* Equaliser bars */
+  .eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+  .eq > span {
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: bottom;
+    animation: eq 0.8s ease-in-out infinite alternate;
+  }
+  .eq > span:nth-child(2) {
+    animation-delay: -0.3s;
+  }
+  .eq > span:nth-child(3) {
+    animation-delay: -0.55s;
+  }
+  .eq > span:nth-child(4) {
+    animation-delay: -0.15s;
+  }
 }
 
-/* ───────────────────────── Boot screen (CSS-driven, no JS needed to hide) ───────────────────────── */
+/* Declared here too so it exists even if Tailwind tree-shakes its own copy. */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Marching dashes along a dotted SVG path (dash period should divide 44). */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+.dash-flow {
+  animation: dash-flow 2.4s linear infinite;
+}
+
+/* Tiny exhaust flicker for inline rocket glyphs. */
+@keyframes flicker {
+  from {
+    transform: scaleY(0.75);
+    opacity: 0.8;
+  }
+  to {
+    transform: scaleY(1.15);
+    opacity: 1;
+  }
+}
+.flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: flicker 0.12s ease-in-out infinite alternate;
+}
+
+/* Radar sweep (offline state of the live strip). */
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sweep {
+  animation: sweep 3.2s linear infinite;
+}
+
+/* ───────────────────────── Page header illustrations (PageArt) ───────────────────────── */
+.art * {
+  transform-box: view-box;
+}
+.art .art-twinkle,
+.art .art-twinkle-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.art .art-twinkle-2 {
+  animation-delay: -1.2s;
+}
+.art-bob {
+  animation: float 3.4s ease-in-out infinite;
+}
+.art-wave {
+  opacity: 0;
+  transform-origin: 110px 60px;
+  animation: art-wave 1.8s ease-out infinite;
+}
+@keyframes art-wave {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.art-beacon {
+  transform-origin: 110px 58px;
+  animation: art-beacon 0.9s ease-in-out infinite alternate;
+}
+@keyframes art-beacon {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1.18);
+  }
+}
+.art-fan,
+.art-fan-mid {
+  transform-origin: 110px 150px;
+  animation: art-fan 3.6s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+.art-fan-mid {
+  animation-name: art-fan-mid;
+}
+@keyframes art-fan {
+  0%,
+  12%,
+  88%,
+  100% {
+    transform: rotate(0deg);
+  }
+  38%,
+  62% {
+    transform: rotate(var(--r, 0deg));
+  }
+}
+@keyframes art-fan-mid {
+  0%,
+  12%,
+  88%,
+  100% {
+    transform: translateY(0);
+  }
+  38%,
+  62% {
+    transform: translateY(-12px);
+  }
+}
+.art-clap {
+  transform-origin: 40px 68px;
+  animation: art-clap 2.6s ease-in-out infinite;
+}
+@keyframes art-clap {
+  0%,
+  52%,
+  100% {
+    transform: rotate(0deg);
+  }
+  66% {
+    transform: rotate(-26deg);
+  }
+  75% {
+    transform: rotate(0deg);
+  }
+  81% {
+    transform: rotate(-6deg);
+  }
+  87% {
+    transform: rotate(0deg);
+  }
+}
+.art-pop {
+  opacity: 0;
+  transform-origin: 188px 40px;
+  animation: art-pop 2.6s ease-out infinite;
+}
+@keyframes art-pop {
+  0%,
+  73% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  77% {
+    opacity: 1;
+  }
+  92% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+.art-meridian {
+  transform-origin: 110px 92px;
+  animation: art-meridian 6s linear infinite;
+}
+@keyframes art-meridian {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  16.67%,
+  83.33% {
+    transform: scaleX(0.866);
+  }
+  33.33%,
+  66.67% {
+    transform: scaleX(0.5);
+  }
+  50% {
+    transform: scaleX(0.02);
+  }
+}
+.art-orbit {
+  transform-origin: 110px 92px;
+  animation: spin 9s linear infinite;
+}
+.art-shine {
+  animation: art-shine 3.4s ease-in-out infinite;
+}
+@keyframes art-shine {
+  0%,
+  55% {
+    transform: translateX(0) skewX(-20deg);
+  }
+  85%,
+  100% {
+    transform: translateX(150px) skewX(-20deg);
+  }
+}
+.art-swing {
+  transform-origin: 110px 14px;
+  animation: art-swing 3.8s ease-in-out infinite;
+}
+@keyframes art-swing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.art-tag {
+  transform-origin: 142px 86px;
+  animation: art-tag 1.9s ease-in-out infinite;
+}
+@keyframes art-tag {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+/* A failing engine (error page): the flame cuts out in uneven bursts. */
+@keyframes sputter {
+  0%,
+  18%,
+  34%,
+  60%,
+  100% {
+    opacity: 1;
+  }
+  12%,
+  26%,
+  48%,
+  70%,
+  84% {
+    opacity: 0;
+  }
+}
+.sputter {
+  animation: sputter 1.7s steps(1) infinite;
+}
+
+/* Smoke puffs drifting up and away. */
+@keyframes puff {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(var(--puff-x, -20px), -90px) scale(1.6);
+    opacity: 0;
+  }
+}
+.puff {
+  animation: puff 2.6s ease-out infinite;
+}
+
+/* ───────────────────────── Hand-drawn frames (SketchFrame) ───────────────────────── */
+.sketch-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.15s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.sketch-path + .sketch-path {
+  transition-delay: 0.22s;
+}
+svg[data-drawn] .sketch-path {
+  stroke-dashoffset: 0;
+}
+
+/* ───────────────────────── Game emblems ───────────────────────── */
+.emblem * {
+  transform-box: view-box;
+}
+/* GameEmblem passes the division colour as --em-base. On paper it is darkened so pale accents
+   (chess is near-white) still show; a dark section keeps the colour as it is. */
+.emblem {
+  --em: var(--em-base);
+}
+[data-theme="light"] .emblem {
+  --em: color-mix(in oklab, var(--em-base) 72%, #000);
+}
+[data-theme="dark"] .emblem {
+  --em: var(--em-base);
+}
+
+/* ───────────────────────── Theme toggle (ThemeToggle.tsx) ─────────────────────────
+   Moon in the dark theme, sun in the light one. Keyed on the theme attribute, so the right icon
+   shows on first paint. */
+.tt * {
+  transform-box: view-box;
+}
+.tt-disc {
+  transform-origin: 12px 12px;
+  transition: transform 0.7s cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+.tt-bite {
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.tt-rays {
+  transform-origin: 12px 12px;
+  transform: rotate(-90deg) scale(0.3);
+  opacity: 0;
+  transition:
+    transform 0.7s cubic-bezier(0.3, 1.45, 0.5, 1),
+    opacity 0.25s ease;
+}
+.tt-star {
+  transform-origin: 18px 6.5px;
+  transition:
+    transform 0.4s ease,
+    opacity 0.3s ease;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+[data-theme="light"] .tt-disc {
+  transform: scale(0.58);
+}
+[data-theme="light"] .tt-bite {
+  transform: translate(10px, -10px);
+}
+[data-theme="light"] .tt-rays {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+  transition-delay: 0.08s;
+}
+[data-theme="light"] .tt-star {
+  opacity: 0;
+  transform: scale(0);
+  animation: none;
+}
+/* The sun's rays turn slowly while the pointer is on the toggle */
+@media (hover: hover) {
+  [data-theme="light"] .tt-btn:hover .tt-spin {
+    animation: spin 6s linear infinite;
+  }
+}
+.tt-spin {
+  transform-origin: 12px 12px;
+}
+.em-swing {
+  transform-origin: 24px 5px;
+  animation: em-swing 3.2s ease-in-out infinite;
+}
+@keyframes em-swing {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+.em-bob {
+  animation: em-bob 2.6s ease-in-out infinite;
+}
+@keyframes em-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+.em-ping {
+  transform-origin: 24px 24px;
+  animation: em-ping 2.2s ease-out infinite;
+}
+@keyframes em-ping {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.em-zap {
+  animation: em-zap 2.2s steps(1) infinite;
+}
+@keyframes em-zap {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  8% {
+    opacity: 0.35;
+  }
+  12% {
+    opacity: 1;
+  }
+  16% {
+    opacity: 0.5;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+.em-twinkle {
+  animation: em-twinkle 1.8s ease-in-out infinite;
+}
+.em-twinkle-2 {
+  animation: em-twinkle 1.8s ease-in-out -0.6s infinite;
+}
+.em-twinkle-3 {
+  animation: em-twinkle 1.8s ease-in-out -1.2s infinite;
+}
+@keyframes em-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.em-draw {
+  stroke-dasharray: 100;
+  animation: em-draw 2s ease-in-out infinite;
+}
+@keyframes em-draw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  45% {
+    stroke-dashoffset: 0;
+  }
+  90%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+.em-glint {
+  animation: em-glint 2.8s ease-in-out infinite;
+}
+@keyframes em-glint {
+  0% {
+    transform: translateX(-14px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    transform: translateX(14px);
+    opacity: 0;
+  }
+}
+.em-rise {
+  animation: em-rise 1.6s ease-in-out infinite;
+}
+.em-rise-2 {
+  animation: em-rise 1.6s ease-in-out -0.8s infinite;
+}
+@keyframes em-rise {
+  0% {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+}
+.em-wobble {
+  transform-origin: 40px 41px;
+  animation: em-wobble 2.4s ease-in-out infinite;
+}
+@keyframes em-wobble {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(9deg);
+  }
+  55% {
+    transform: rotate(6deg);
+  }
+}
+.em-flash {
+  animation: em-flash 2.4s ease-out infinite;
+}
+@keyframes em-flash {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+  }
+  46% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0;
+  }
+}
+.em-shrink {
+  transform-origin: 24px 24px;
+  animation: em-shrink 3s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@keyframes em-shrink {
+  0% {
+    transform: scale(1.05);
+    opacity: 0.25;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.55);
+    opacity: 0.9;
+  }
+}
+.em-pick {
+  transform-origin: 15px 42px;
+  animation: em-pick 1.5s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+@keyframes em-pick {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  45% {
+    transform: rotate(10deg);
+  }
+  55% {
+    transform: rotate(6deg);
+  }
+}
+.em-flicker {
+  transform-origin: 24px 44px;
+  animation: em-flicker 0.9s ease-in-out infinite alternate;
+}
+.em-flicker-2 {
+  transform-origin: 24px 44px;
+  animation: em-flicker 0.6s ease-in-out -0.3s infinite alternate;
+}
+@keyframes em-flicker {
+  0% {
+    transform: scale(1, 0.94) skewX(-2deg);
+  }
+  100% {
+    transform: scale(0.96, 1.07) skewX(2deg);
+  }
+}
+.em-clash-l {
+  transform-origin: 24px 24px;
+  animation: em-clash-l 1.6s ease-in-out infinite;
+}
+.em-clash-r {
+  transform-origin: 24px 24px;
+  animation: em-clash-r 1.6s ease-in-out infinite;
+}
+@keyframes em-clash-l {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes em-clash-r {
+  0%,
+  100% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-2deg);
+  }
+}
+.em-clash-spark {
+  transform-origin: 24px 20px;
+  animation: em-clash-spark 1.6s ease-out infinite;
+}
+@keyframes em-clash-spark {
+  0%,
+  42% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+.em-spin {
+  transform-origin: 24px 22px;
+  animation: spin 5s linear infinite;
+}
+.em-bounce {
+  animation: em-bounce 1.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes em-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.em-shadow {
+  transform-origin: 24px 44px;
+  animation: em-shadow 1.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes em-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleX(0.6);
+    opacity: 0.25;
+  }
+}
+.em-stick {
+  transform-origin: 13px 27px;
+  animation: em-stick 1.3s ease-in-out infinite;
+}
+@keyframes em-stick {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  30% {
+    transform: rotate(14deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+}
+.em-press {
+  animation: em-press 1.3s ease-in-out infinite;
+}
+.em-press-2 {
+  animation: em-press 1.3s ease-in-out -0.43s infinite;
+}
+.em-press-3 {
+  animation: em-press 1.3s ease-in-out -0.86s infinite;
+}
+@keyframes em-press {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(1.6px);
+  }
+}
+.em-hop {
+  animation: em-hop 2.4s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes em-hop {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(0, -7px);
+  }
+  45% {
+    transform: translate(5px, -7px);
+  }
+  60% {
+    transform: translate(5px, 0);
+  }
+  80% {
+    transform: translate(0, 0);
+  }
+}
+.em-speed {
+  animation: em-speed 0.7s linear infinite;
+}
+.em-speed-2 {
+  animation: em-speed 0.7s linear -0.35s infinite;
+}
+@keyframes em-speed {
+  from {
+    transform: translateX(6px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+}
+.em-wheel-a {
+  transform-origin: 14px 33px;
+  animation: spin 0.6s linear infinite;
+}
+.em-wheel-b {
+  transform-origin: 34px 33px;
+  animation: spin 0.6s linear infinite;
+}
+.em-rumble {
+  animation: em-rumble 0.25s linear infinite;
+}
+@keyframes em-rumble {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.7px);
+  }
+}
+.em-pin {
+  animation: em-pin 1.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes em-pin {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.em-ripple {
+  transform-origin: 24px 43px;
+  animation: em-ripple 1.6s ease-out infinite;
+}
+@keyframes em-ripple {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.em-orbit {
+  transform-origin: 24px 24px;
+  animation: spin 3.2s linear infinite;
+}
+
+/* ───────────────────────── Rocket ───────────────────────── */
+.rk * {
+  transform-box: view-box;
+}
+.rk-flame {
+  transform-origin: 60px 222px;
+  animation: rk-flame 0.11s ease-in-out infinite alternate;
+}
+.rk-flame-core {
+  transform-origin: 60px 222px;
+  animation: rk-flame 0.08s ease-in-out -0.04s infinite alternate;
+}
+@keyframes rk-flame {
+  from {
+    transform: scale(0.92, 0.86);
+  }
+  to {
+    transform: scale(1.04, 1.08);
+  }
+}
+.rk-rumble {
+  animation: rk-rumble 0.09s linear infinite;
+}
+@keyframes rk-rumble {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(1px, -0.6px);
+  }
+  50% {
+    transform: translate(-1px, 0.5px);
+  }
+  75% {
+    transform: translate(0.6px, 0.9px);
+  }
+}
+.rk-hover {
+  animation: rk-hover 2.8s ease-in-out infinite;
+}
+@keyframes rk-hover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+.rk-steam {
+  animation: rk-steam 3.4s ease-out infinite;
+}
+.rk-steam-2 {
+  animation: rk-steam 3.4s ease-out -1.7s infinite;
+}
+@keyframes rk-steam {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(var(--steam-x, 18px), -28px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ───────────────────────── Boot: launch countdown (CSS-driven, no JS needed to hide) ───────────────────────── */
 .boot {
-  animation: boot-out 1.9s ease forwards;
+  animation: boot-out 2.5s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+@keyframes boot-out {
+  0%,
+  84% {
+    transform: translateY(0);
+    visibility: visible;
+  }
+  100% {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+.boot-num {
+  opacity: 0;
+  animation: boot-num 0.42s ease-out forwards;
+}
+@keyframes boot-num {
+  0% {
+    opacity: 0;
+    transform: scale(1.7);
+    filter: blur(6px);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+.boot-go {
+  opacity: 0;
+  animation: boot-go 0.7s 1.25s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+@keyframes boot-go {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-6deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-3deg) scale(1);
+  }
+}
+.boot-rocket {
+  transform: translateY(75vh);
+  animation: boot-rocket 1.05s 1.2s cubic-bezier(0.55, 0, 0.75, 0.6) forwards;
+}
+@keyframes boot-rocket {
+  to {
+    transform: translateY(-130vh);
+  }
+}
+.boot-trail {
+  transform-origin: bottom;
+  transform: scaleY(0);
+  animation: boot-trail 1.05s 1.2s cubic-bezier(0.55, 0, 0.75, 0.6) forwards;
+}
+@keyframes boot-trail {
+  to {
+    transform: scaleY(1);
+  }
 }
 .boot-bar {
   transform-origin: left;
-  animation: boot-bar 1.5s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  animation: boot-bar 1.9s cubic-bezier(0.7, 0, 0.2, 1) forwards;
 }
-.boot-caret {
-  animation: blink 0.8s steps(1) infinite;
+@keyframes boot-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 html[data-booted] .boot {
   display: none;
@@ -434,10 +1518,14 @@ html[data-booted] .boot {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .glitch::before,
-  .glitch::after,
-  .shine::after {
-    display: none;
+  .sketch-path {
+    stroke-dashoffset: 0;
+  }
+  /* Motion's pen draw-ins (see Doodles.tsx): show the whole stroke at once */
+  .pen {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
   }
   .boot {
     display: none;

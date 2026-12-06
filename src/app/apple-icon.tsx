@@ -15,8 +15,8 @@ export default async function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "radial-gradient(circle at 50% 35%, #1b2a12, #05070b 70%)",
-          color: "#b9f63c",
+          background: "radial-gradient(circle at 50% 35%, #1f2a10, #07080b 70%)",
+          color: "#c5f536",
           fontSize: 84,
           fontWeight: 800,
         }}

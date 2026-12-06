@@ -22,7 +22,7 @@ export default async function OpengraphImage() {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#05070b", color: "#e9eef5", padding: "60px 64px" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#07080b", color: "#e8e6de", padding: "60px 64px" }}>
         <div
           style={{
             position: "absolute",
@@ -31,7 +31,7 @@ export default async function OpengraphImage() {
             width: 820,
             height: 820,
             borderRadius: 9999,
-            background: "radial-gradient(circle, rgba(185,246,60,0.20), rgba(5,7,11,0) 65%)",
+            background: "radial-gradient(circle, rgba(197,245,54,0.18), rgba(7,8,11,0) 65%)",
           }}
         />
         <div
@@ -42,26 +42,26 @@ export default async function OpengraphImage() {
             width: 820,
             height: 820,
             borderRadius: 9999,
-            background: "radial-gradient(circle, rgba(47,123,255,0.24), rgba(5,7,11,0) 65%)",
+            background: "radial-gradient(circle, rgba(74,134,255,0.22), rgba(7,8,11,0) 65%)",
           }}
         />
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 22, letterSpacing: 5, color: "#b9f63c", textTransform: "uppercase" }}>
-            <div style={{ width: 14, height: 14, borderRadius: 9999, background: "#ff2e4d" }} />
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 22, letterSpacing: 5, color: "#c5f536", textTransform: "uppercase" }}>
+            <div style={{ width: 14, height: 14, borderRadius: 9999, background: "#ff3352" }} />
             Live hub · Creators · Esports · Merch
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 168, fontWeight: 800, lineHeight: 1, letterSpacing: -6, color: "#ffffff" }}>S8UL</div>
-            <div style={{ fontSize: 42, marginTop: 10, color: "#b9f63c", letterSpacing: 2, textTransform: "uppercase" }}>Same roots. New heights.</div>
+            <div style={{ fontSize: 168, fontWeight: 800, lineHeight: 1, letterSpacing: -6, color: "#f4f1e6" }}>S8UL</div>
+            <div style={{ fontSize: 46, marginTop: 10, color: "#c5f536", letterSpacing: -1 }}>Same roots. New heights.</div>
           </div>
 
           <div style={{ display: "flex", gap: 52 }}>
             {stats.map(([value, label]) => (
               <div key={label} style={{ display: "flex", flexDirection: "column" }}>
-                <div style={{ fontSize: 54, color: "#ffffff" }}>{value}</div>
-                <div style={{ fontSize: 18, letterSpacing: 4, color: "#8a96a8", textTransform: "uppercase" }}>{label}</div>
+                <div style={{ fontSize: 54, color: "#f4f1e6" }}>{value}</div>
+                <div style={{ fontSize: 18, letterSpacing: 4, color: "#8e929b", textTransform: "uppercase" }}>{label}</div>
               </div>
             ))}
           </div>
@@ -82,15 +82,16 @@ export default async function OpengraphImage() {
             display: "flex",
             fontSize: 16,
             letterSpacing: 4,
-            color: "#8a96a8",
+            color: "#8e929b",
             textTransform: "uppercase",
             border: "1px solid rgba(255,255,255,0.15)",
-            padding: "6px 12px",
+            borderRadius: 999,
+            padding: "6px 14px",
           }}
         >
           Concept redesign
         </div>
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 10, background: "linear-gradient(90deg, #b9f63c, #2f7bff)" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 10, background: "linear-gradient(90deg, #c5f536, #4a86ff, #ff6a1f)" }} />
       </div>
     ),
     size,

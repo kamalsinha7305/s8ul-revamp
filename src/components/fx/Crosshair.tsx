@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Crosshair cursor for mouse users. The dot tracks exactly; the ring trails slightly and locks
- * onto links and buttons. Disabled on touch devices and for reduced motion.
+ * Reticle cursor for mouse users. The dot tracks exactly; the ring trails slightly and wraps
+ * itself around links and buttons. Disabled on touch devices and for reduced motion.
  */
 export function Crosshair() {
   const dot = useRef<HTMLDivElement>(null);
@@ -43,32 +43,39 @@ export function Crosshair() {
       dot.current?.style.setProperty("opacity", "0");
       ring.current?.style.setProperty("opacity", "0");
     };
-    const onDown = () => ring.current?.style.setProperty("--press", "0.8");
+    const onDown = () => ring.current?.style.setProperty("--press", "0.82");
     const onUp = () => ring.current?.style.setProperty("--press", "1");
 
     const loop = () => {
-      rx += (x - rx) * 0.25;
-      ry += (y - ry) * 0.25;
+      rx += (x - rx) * 0.24;
+      ry += (y - ry) * 0.24;
       if (dot.current) dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      if (ring.current) {
-        let size = 34;
+      const el = ring.current;
+      if (el) {
+        let w = 30;
+        let h = 30;
         let cx = rx;
         let cy = ry;
+        let radius = "50%";
         if (target) {
           const r = target.getBoundingClientRect();
-          // Lock onto small targets; just grow over big ones.
-          if (r.width < 220 && r.height < 90) {
-            size = Math.max(r.width, r.height) + 14;
+          // Wrap small targets; just grow over big ones.
+          if (r.width < 260 && r.height < 90) {
+            w = r.width + 12;
+            h = r.height + 12;
             cx = r.left + r.width / 2;
             cy = r.top + r.height / 2;
+            radius = `${Math.min(18, h / 2)}px`;
           } else {
-            size = 48;
+            w = 46;
+            h = 46;
           }
         }
-        ring.current.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(var(--press, 1))`;
-        ring.current.style.width = `${size}px`;
-        ring.current.style.height = `${size}px`;
-        ring.current.dataset.locked = target ? "1" : "0";
+        el.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(var(--press, 1))`;
+        el.style.width = `${w}px`;
+        el.style.height = `${h}px`;
+        el.style.borderRadius = radius;
+        el.dataset.locked = target ? "1" : "0";
       }
       raf = requestAnimationFrame(loop);
     };
@@ -93,14 +100,14 @@ export function Crosshair() {
       <div
         ref={ring}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[100] opacity-0 transition-[width,height,opacity,border-color] duration-150 ease-out data-[locked='1']:border-neon"
-        style={{ border: "1.5px solid rgb(255 255 255 / 0.55)", width: 34, height: 34 }}
+        className="group/ring pointer-events-none fixed left-0 top-0 z-[100] opacity-0 transition-[width,height,opacity,border-color,border-radius] duration-200 ease-out data-[locked='1']:border-neon"
+        style={{ border: "1.5px solid rgb(244 241 230 / 0.55)", width: 30, height: 30, borderRadius: "50%" }}
       >
-        {/* tick marks */}
-        <span className="absolute left-1/2 top-[-6px] h-[6px] w-[1.5px] -translate-x-1/2 bg-neon" />
-        <span className="absolute bottom-[-6px] left-1/2 h-[6px] w-[1.5px] -translate-x-1/2 bg-neon" />
-        <span className="absolute left-[-6px] top-1/2 h-[1.5px] w-[6px] -translate-y-1/2 bg-neon" />
-        <span className="absolute right-[-6px] top-1/2 h-[1.5px] w-[6px] -translate-y-1/2 bg-neon" />
+        {/* Reticle ticks, hidden while wrapped around a target */}
+        <span className="absolute left-1/2 top-[-7px] h-[6px] w-[1.5px] -translate-x-1/2 rounded bg-neon transition-opacity group-data-[locked='1']/ring:opacity-0" />
+        <span className="absolute bottom-[-7px] left-1/2 h-[6px] w-[1.5px] -translate-x-1/2 rounded bg-neon transition-opacity group-data-[locked='1']/ring:opacity-0" />
+        <span className="absolute left-[-7px] top-1/2 h-[1.5px] w-[6px] -translate-y-1/2 rounded bg-neon transition-opacity group-data-[locked='1']/ring:opacity-0" />
+        <span className="absolute right-[-7px] top-1/2 h-[1.5px] w-[6px] -translate-y-1/2 rounded bg-neon transition-opacity group-data-[locked='1']/ring:opacity-0" />
       </div>
       <div
         ref={dot}

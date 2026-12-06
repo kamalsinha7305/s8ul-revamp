@@ -54,11 +54,11 @@ export function ConfettiLayer() {
     const colors = () => {
       const cs = getComputedStyle(document.documentElement);
       return [
-        cs.getPropertyValue("--color-neon").trim() || "#b9f63c",
-        cs.getPropertyValue("--color-soul").trim() || "#2f7bff",
-        "#ffc44d",
-        "#ffffff",
-        "#ff7a1a",
+        cs.getPropertyValue("--color-neon").trim() || "#c5f536",
+        cs.getPropertyValue("--color-soul").trim() || "#4a86ff",
+        "#ffc845",
+        "#f4f1e6",
+        "#ff6a1f",
       ];
     };
 

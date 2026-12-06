@@ -4,7 +4,6 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { DIVISIONS, PLATFORMS, type Platform } from "@/data/esports";
 import { DivisionCard } from "./DivisionCard";
-import { cn } from "@/lib/format";
 
 export function EsportsBrowser() {
   const [platform, setPlatform] = useState<Platform | "All" | "EWC">("All");
@@ -19,15 +18,9 @@ export function EsportsBrowser() {
         {tabs.map((t) => {
           const count = t === "All" ? DIVISIONS.length : t === "EWC" ? DIVISIONS.filter((d) => d.badges?.includes("EWC 2026")).length : DIVISIONS.filter((d) => d.platform === t).length;
           return (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setPlatform(t)}
-              aria-pressed={platform === t}
-              className={cn("btn !px-3.5 !py-2 !text-[0.7rem]", platform === t ? "btn-primary" : "btn-ghost")}
-            >
+            <button key={t} type="button" onClick={() => setPlatform(t)} aria-pressed={platform === t} className="chip">
               {t === "EWC" ? "EWC 2026" : t}
-              <span className="opacity-60">{count}</span>
+              <span className="chip-count">{count}</span>
             </button>
           );
         })}

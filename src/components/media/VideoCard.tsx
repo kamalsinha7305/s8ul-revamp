@@ -9,7 +9,7 @@ import type { VideoWithCreator } from "./VideoModal";
 export function VideoCard({ video, onPlay, showCreator = true }: { video: VideoWithCreator; onPlay: (v: VideoWithCreator) => void; showCreator?: boolean }) {
   return (
     <button type="button" onClick={() => onPlay(video)} className="group block w-full text-left" data-cursor>
-      <div className="hud hud-sm relative aspect-video overflow-hidden">
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-panel shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.08)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-[0.6deg]">
         <Image
           src={video.thumbnail}
           alt=""
@@ -17,24 +17,29 @@ export function VideoCard({ video, onPlay, showCreator = true }: { video: VideoW
           unoptimized
           loading="lazy"
           sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 100vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className="object-cover transition duration-700 group-hover:scale-[1.06]"
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80" />
-        <span className="absolute inset-0 grid place-items-center opacity-0 transition duration-300 group-hover:opacity-100">
-          <span className="grid size-14 place-items-center bg-neon text-ink [clip-path:polygon(25%_0,100%_0,100%_75%,75%_100%,0_100%,0_25%)]">
-            <svg viewBox="0 0 24 24" className="ml-0.5 size-7" fill="currentColor" aria-hidden>
+        <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
+        <span className="absolute inset-0 grid place-items-center">
+          <span className="grid size-14 scale-75 place-items-center rounded-full bg-volt text-night opacity-0 shadow-[0_0_34px_rgb(197_245_54/0.55)] transition duration-300 group-hover:scale-100 group-hover:opacity-100">
+            <svg viewBox="0 0 24 24" className="ml-0.5 size-6" fill="currentColor" aria-hidden>
               <path d="M8 5v14l11-7z" />
             </svg>
           </span>
         </span>
         {video.isShort ? (
-          <span className="absolute left-2 top-2 bg-flame px-1.5 py-0.5 font-hud text-[0.6rem] font-bold uppercase tracking-[0.2em] text-ink">Short</span>
+          <span className="absolute left-3 top-3 rounded-full bg-flame px-2 py-0.5 font-mono text-[0.6rem] font-bold uppercase tracking-[0.16em] text-night">
+            Short
+          </span>
         ) : null}
         {video.views != null ? (
-          <span className="absolute bottom-2 right-2 bg-black/75 px-1.5 py-0.5 font-hud text-[0.68rem] text-white">{formatCompact(video.views)} views</span>
+          <span className="absolute bottom-3 right-3 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[0.66rem] text-white backdrop-blur">
+            {formatCompact(video.views)} views
+          </span>
         ) : null}
+        <span className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_0_2px_var(--color-neon)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       </div>
-      <div className="mt-3 flex gap-3">
+      <div className="mt-3.5 flex gap-3">
         {showCreator && video.creator ? <Avatar src={video.creator.avatar} name={video.creator.name} size={34} /> : null}
         <div className="min-w-0">
           <p className="line-clamp-2 font-medium leading-snug text-text transition-colors group-hover:text-neon">{video.title}</p>

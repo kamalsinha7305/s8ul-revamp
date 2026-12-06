@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { VideoCard } from "./VideoCard";
 import { VideoModal, type VideoWithCreator } from "./VideoModal";
 import { Avatar } from "@/components/ui/Avatar";
-import { cn } from "@/lib/format";
+import { SearchField, Segmented } from "@/components/ui/Controls";
 import type { CreatorLite } from "@/lib/types";
 
 const PAGE = 24;
@@ -42,7 +42,7 @@ export function VideosBrowser({ videos, creators }: { videos: VideoWithCreator[]
             reset();
           }}
           aria-pressed={channel === null}
-          className={cn("flex shrink-0 items-center gap-2 border px-3 py-1.5 font-hud text-xs font-bold uppercase tracking-wider", channel === null ? "border-neon bg-neon text-ink" : "border-edge text-mute hover:text-white")}
+          className="chip shrink-0"
         >
           All creators
         </button>
@@ -55,49 +55,47 @@ export function VideosBrowser({ videos, creators }: { videos: VideoWithCreator[]
               reset();
             }}
             aria-pressed={channel === c.channelId}
-            className={cn(
-              "flex shrink-0 items-center gap-2 border py-1 pl-1 pr-3 font-hud text-xs font-bold uppercase tracking-wider transition-colors",
-              channel === c.channelId ? "border-neon bg-neon/15 text-neon" : "border-edge text-mute hover:text-white",
-            )}
+            className="chip shrink-0 !py-1 !pl-1"
           >
-            <Avatar src={c.avatar} name={c.name} size={24} />
+            <Avatar src={c.avatar} name={c.name} size={26} />
             {c.name}
           </button>
         ))}
       </div>
 
       <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-2">
-          {(["videos", "shorts", "all"] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => {
-                setKind(k);
-                reset();
-              }}
-              aria-pressed={kind === k}
-              className={cn("btn !px-3.5 !py-2 !text-[0.7rem]", kind === k ? "btn-primary" : "btn-ghost")}
-            >
-              {k === "videos" ? "Videos" : k === "shorts" ? "Shorts" : "Everything"}
-            </button>
-          ))}
-          <button type="button" onClick={() => setSort((s) => (s === "latest" ? "views" : "latest"))} className="btn btn-ghost !px-3.5 !py-2 !text-[0.7rem]">
+        <div className="flex flex-wrap items-center gap-2">
+          <Segmented
+            id="video-kind"
+            label="Show"
+            value={kind}
+            onChange={(k) => {
+              setKind(k);
+              reset();
+            }}
+            options={[
+              { value: "videos", label: "Videos" },
+              { value: "shorts", label: "Shorts" },
+              { value: "all", label: "Everything" },
+            ]}
+          />
+          <button type="button" onClick={() => setSort((s) => (s === "latest" ? "views" : "latest"))} className="chip">
+            <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5" />
+            </svg>
             Sort: {sort === "latest" ? "Latest" : "Most viewed"}
           </button>
         </div>
-        <label className="md:w-80">
-          <span className="sr-only">Search videos</span>
-          <input
-            value={q}
-            onChange={(e) => {
-              setQ(e.target.value);
-              reset();
-            }}
-            placeholder="Search titles…"
-            className="w-full border border-edge bg-white/[0.03] px-4 py-2.5 font-hud text-sm uppercase tracking-wider placeholder:text-mute focus:border-neon focus:outline-none"
-          />
-        </label>
+        <SearchField
+          className="md:w-80"
+          label="Search videos"
+          placeholder="Search titles…"
+          value={q}
+          onChange={(v) => {
+            setQ(v);
+            reset();
+          }}
+        />
       </div>
 
       <p className="label mb-5">
@@ -105,7 +103,10 @@ export function VideosBrowser({ videos, creators }: { videos: VideoWithCreator[]
       </p>
 
       {shown.length === 0 ? (
-        <div className="hud p-10 text-center text-mute">Nothing here yet. Try another filter.</div>
+        <div className="card p-12 text-center">
+          <p className="hand text-3xl text-neon">nothing here… yet!</p>
+          <p className="mt-2 text-mute">Try another filter or search.</p>
+        </div>
       ) : (
         <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {shown.map((v, i) => (
@@ -124,7 +125,7 @@ export function VideosBrowser({ videos, creators }: { videos: VideoWithCreator[]
       {filtered.length > limit ? (
         <div className="mt-12 flex justify-center">
           <button type="button" onClick={() => setLimit((l) => l + PAGE)} className="btn btn-ghost">
-            Load next wave · {Math.min(PAGE, filtered.length - limit)} more
+            Load {Math.min(PAGE, filtered.length - limit)} more <span aria-hidden>↓</span>
           </button>
         </div>
       ) : null}

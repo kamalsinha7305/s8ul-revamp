@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ACHIEVEMENTS, SECTION_ACHIEVEMENT, SECTIONS, levelFor, type AchievementId } from "@/lib/game/achievements";
 import { playSfx, type Sfx } from "@/lib/game/sounds";
 import { fireConfetti } from "@/components/fx/Confetti";
+import { SketchFrame } from "@/components/sketch/SketchFrame";
 
 const STORAGE_KEY = "s8ul:game:v1";
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
@@ -216,42 +217,48 @@ function ToastStack({ toasts, onClose }: { toasts: Toast[]; onClose: (id: number
   return (
     <div className="pointer-events-none fixed bottom-4 right-4 z-[80] flex w-[min(92vw,360px)] flex-col gap-3" aria-live="polite">
       <AnimatePresence initial={false}>
-        {toasts.map((t) => (
-          <motion.div
-            key={t.id}
-            layout
-            initial={{ opacity: 0, x: 80, scale: 0.9 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 80, transition: { duration: 0.2 } }}
-            transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="pointer-events-auto"
-          >
-            <button
-              type="button"
-              onClick={() => onClose(t.id)}
-              className={`hud hud-sm shine block w-full p-4 text-left ${t.kind === "live" ? "[--hud-border:linear-gradient(120deg,#ff2e4d,rgb(255_255_255/0.1))]" : ""}`}
+        {toasts.map((t) => {
+          const live = t.kind === "live";
+          return (
+            <motion.div
+              key={t.id}
+              layout
+              initial={{ opacity: 0, y: 40, rotate: 4, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 80, rotate: 6, transition: { duration: 0.22 } }}
+              transition={{ type: "spring", stiffness: 380, damping: 26 }}
+              className="pointer-events-auto"
             >
-              <div className="flex items-start gap-3">
+              <button
+                type="button"
+                onClick={() => onClose(t.id)}
+                className="card-solid relative block w-full overflow-hidden p-4 text-left !bg-panel-2/95 backdrop-blur-xl"
+              >
+                <SketchFrame radius={20} className={live ? "text-live/70" : "text-neon/60"} />
                 <span
-                  className={`grid size-10 shrink-0 place-items-center text-lg font-bold ${
-                    t.kind === "live" ? "bg-live text-white" : "bg-neon text-ink"
-                  } [clip-path:polygon(25%_0,100%_0,100%_75%,75%_100%,0_100%,0_25%)]`}
+                  className={`absolute inset-x-0 top-0 h-[3px] ${live ? "bg-live" : "bg-neon"}`}
                   aria-hidden
-                >
-                  {t.icon}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="label block !text-[0.62rem] !tracking-[0.3em] text-neon">
-                    {t.kind === "achievement" ? "Achievement unlocked" : t.kind === "live" ? "Live now" : "System"}
+                />
+                <span className="flex items-start gap-3">
+                  <span
+                    className={`grid size-11 shrink-0 place-items-center rounded-full text-lg font-bold ${live ? "bg-live text-white" : "bg-volt text-night"}`}
+                    aria-hidden
+                  >
+                    {t.icon}
                   </span>
-                  <span className="mt-0.5 block font-display text-xl font-bold uppercase leading-tight tracking-wide">{t.title}</span>
-                  <span className="block text-sm text-mute">{t.body}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className={`hand block text-xl ${live ? "text-live" : "text-neon"}`}>
+                      {t.kind === "achievement" ? "achievement unlocked!" : live ? "they're live!" : "system"}
+                    </span>
+                    <span className="mt-0.5 block font-display text-lg font-bold leading-tight tracking-tight text-chalk">{t.title}</span>
+                    <span className="mt-0.5 block text-sm text-mute">{t.body}</span>
+                  </span>
+                  {t.xp ? <span className="rounded-full bg-neon/12 px-2 py-0.5 font-mono text-xs font-bold text-neon">+{t.xp}xp</span> : null}
                 </span>
-                {t.xp ? <span className="font-hud text-sm font-bold text-neon">+{t.xp}XP</span> : null}
-              </div>
-            </button>
-          </motion.div>
-        ))}
+              </button>
+            </motion.div>
+          );
+        })}
       </AnimatePresence>
     </div>
   );

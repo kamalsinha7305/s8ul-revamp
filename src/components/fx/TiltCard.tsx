@@ -3,8 +3,8 @@
 import { useRef } from "react";
 
 /**
- * 3D tilt + holographic shine that follows the pointer. Mouse/pen only; does nothing for touch
- * or reduced motion. Children render inside; pass HUD classes via className.
+ * 3D tilt + glare that follows the pointer. Mouse/pen only; does nothing for touch
+ * or reduced motion. Children render inside; pass surface classes via className.
  */
 export function TiltCard({
   children,
@@ -58,7 +58,7 @@ export function TiltCard({
         {glare ? (
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 z-10 opacity-[var(--glare,0)] mix-blend-color-dodge transition-opacity duration-300 [background:radial-gradient(circle_at_var(--mx,50%)_var(--my,50%),rgb(255_255_255/0.35),transparent_45%),linear-gradient(115deg,transparent_20%,rgb(185_246_60/0.18)_40%,rgb(47_123_255/0.18)_60%,transparent_80%)]"
+            className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] opacity-[var(--glare,0)] mix-blend-color-dodge transition-opacity duration-300 [background:radial-gradient(circle_at_var(--mx,50%)_var(--my,50%),rgb(255_255_255/0.3),transparent_45%),linear-gradient(115deg,transparent_20%,rgb(197_245_54/0.16)_40%,rgb(74_134_255/0.16)_60%,transparent_80%)]"
           />
         ) : null}
       </div>

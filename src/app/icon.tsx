@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
-/** Favicon: a neon "S8" badge (the full logo is unreadable at 32px). */
+/** Favicon: a lime "S8" badge (the full logo is unreadable at 32px). */
 export default function Icon() {
   return new ImageResponse(
     (
@@ -14,9 +14,9 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#b9f63c",
-          color: "#05070b",
-          borderRadius: 7,
+          background: "#c5f536",
+          color: "#07080b",
+          borderRadius: 9,
           fontSize: 19,
           fontWeight: 800,
           letterSpacing: -1,
