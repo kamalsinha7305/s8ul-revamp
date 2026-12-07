@@ -33,7 +33,7 @@ A gaming-themed, single-site redesign for S8UL that brings the live creators hub
 
 **Gaming layer:** XP and levels, 13 achievements with toasts (saved in the browser), a Konami-code "God Mode" theme that turns the site gold (↑↑↓↓←→←→BA), a crosshair cursor, synthesized UI sounds (off by default), 3D tilt cards and confetti. Everything respects *reduce motion*: animations stop, the boot screen is skipped and the drawings appear already drawn.
 
-**Light mode:** the sun/moon button in the navbar switches the site from the night sky to a "paper" theme: notebook grid, ink-dark type, deep-lime accents and a gold that reads on white. The new theme spreads out from the button in a circle (instant with reduced motion). The choice is saved in the browser and applied before the first paint, so pages never flash the wrong theme. Dark is the default. The footer launch pad stays a night scene in both themes, and God Mode has a light version.
+**Light and dark:** the site opens on a "paper" theme: a dotted notebook page, ink-dark type, deep-lime accents and a gold that reads on white. The sun/moon button in the navbar switches to the night sky; the new theme spreads out from the button in a circle (instant with reduced motion). The choice is saved in the browser and applied before the first paint, so pages never flash the wrong theme. The footer launch pad stays a night scene in both themes, and God Mode has a light version.
 
 **Reliability:** every data section has a loading state, a friendly empty state and a cached fallback, so no section ever shows a raw error. This fixes the "0 members", "404" and "Failed to retrieve clips" problems on s8ul.live today.
 

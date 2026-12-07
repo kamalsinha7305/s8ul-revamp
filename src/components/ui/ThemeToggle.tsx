@@ -20,7 +20,7 @@ function subscribe(onChange: () => void) {
   return () => mo.disconnect();
 }
 
-/** Dark is the default, so it is the absence of the attribute. */
+/** Dark is the absence of the attribute; light (the default) is data-theme="light". */
 function apply(theme: Theme) {
   const root = document.documentElement;
   if (theme === "light") root.setAttribute("data-theme", "light");
@@ -30,15 +30,15 @@ function apply(theme: Theme) {
 
 function saved(): Theme {
   try {
-    return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
+    return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 
-/** The theme in use. The server renders dark; the browser reads the attribute the inline script set. */
+/** The theme in use. The server renders light; the browser reads the attribute the inline script set. */
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, current, () => "dark");
+  return useSyncExternalStore(subscribe, current, () => "light");
 }
 
 /**

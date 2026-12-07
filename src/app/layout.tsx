@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Caveat, Inter, JetBrains_Mono, Kalam } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Chakra_Petch, Inter, JetBrains_Mono, Kalam } from "next/font/google";
 import "./globals.css";
 import { CREATORS } from "@/data/creators";
 import { BootScreen } from "@/components/fx/BootScreen";
@@ -12,6 +12,8 @@ import { ScrollRocket } from "@/components/fx/ScrollRocket";
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap", axes: ["opsz"] });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+// Squared-off "HUD" face for buttons, as on v1.
+const chakra = Chakra_Petch({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-chakra", display: "swap" });
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap" });
 // Only for the Devanagari in "#GAMEशुरु", so it's handwritten too. Not preloaded.
 const kalam = Kalam({ subsets: ["devanagari"], weight: ["700"], variable: "--font-kalam", display: "swap", preload: false });
@@ -35,11 +37,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07080b",
+  themeColor: "#f2efe6",
 };
 
-// Runs before paint: put back the saved theme (see ThemeToggle), and show the boot screen only once per browser session.
-const BOOT_SCRIPT = `try{var d=document.documentElement;if(localStorage.getItem('s8ul:theme')==='light'){d.setAttribute('data-theme','light')}if(sessionStorage.getItem('s8ul:booted')){d.setAttribute('data-booted','')}else{sessionStorage.setItem('s8ul:booted','1')}if(sessionStorage.getItem('s8ul:godmode')==='1'){d.setAttribute('data-godmode','')}}catch(e){}`;
+// Runs before paint: light is the default (rendered on <html>); switch to dark if that was the saved choice (see ThemeToggle), and show the boot screen only once per browser session.
+const BOOT_SCRIPT = `try{var d=document.documentElement;if(localStorage.getItem('s8ul:theme')==='dark'){d.removeAttribute('data-theme')}if(sessionStorage.getItem('s8ul:booted')){d.setAttribute('data-booted','')}else{sessionStorage.setItem('s8ul:booted','1')}if(sessionStorage.getItem('s8ul:godmode')==='1'){d.setAttribute('data-godmode','')}}catch(e){}`;
 
 const NAMES = Object.fromEntries(CREATORS.map((c) => [c.channelId, c.name]));
 
@@ -56,8 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="light"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${inter.variable} ${jetbrains.variable} ${caveat.variable} ${kalam.variable}`}
+      className={`${bricolage.variable} ${inter.variable} ${jetbrains.variable} ${chakra.variable} ${caveat.variable} ${kalam.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />

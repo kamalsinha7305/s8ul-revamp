@@ -4,7 +4,6 @@ import { CREATORS } from "@/data/creators";
 import { DIVISIONS } from "@/data/esports";
 import { TITLE_COUNT } from "@/data/hall-of-fame";
 import { HASHTAG, LOGO_URL, NAV, SOCIALS, STORE_URL } from "@/data/site";
-import { GameEmblem } from "@/components/brand/GameEmblem";
 import { formatCompact } from "@/lib/format";
 import { LaunchPad } from "./LaunchPad";
 
@@ -75,16 +74,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Every division's emblem, idling in a row */}
-        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 border-y border-edge py-7 text-chalk/80" aria-label="Games S8UL competes in">
-          {DIVISIONS.map((d) => (
-            <li key={d.id} title={d.game}>
-              <GameEmblem game={d.id} accent={d.accent} className="size-9 opacity-80 transition-opacity hover:opacity-100" title={d.game} />
-            </li>
-          ))}
-        </ul>
-
-        <div className="relative overflow-hidden pt-6" aria-hidden>
+        <div className="relative overflow-hidden border-t border-edge pt-6" aria-hidden>
           <p className="text-outline select-none text-center font-display text-[24vw] font-extrabold leading-[0.8] tracking-[-0.06em] xl:text-[20rem]">
             S8UL
           </p>

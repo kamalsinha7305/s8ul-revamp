@@ -37,7 +37,7 @@ export function SearchField({
   );
 }
 
-/** A pill-shaped segmented control; the lime thumb slides to the selected option. */
+/** A segmented control with the site's angled cut; the lime thumb slides to the selected option. */
 export function Segmented<T extends string>({
   id,
   options,
@@ -54,7 +54,7 @@ export function Segmented<T extends string>({
   className?: string;
 }) {
   return (
-    <div role="group" aria-label={label} className={cn("inline-flex rounded-full bg-chalk/[0.04] p-1 shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.1)]", className)}>
+    <div role="group" aria-label={label} className={cn("chamfer inline-flex bg-chalk/[0.07] p-1", className)}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -64,12 +64,12 @@ export function Segmented<T extends string>({
             aria-pressed={on}
             onClick={() => onChange(o.value)}
             className={cn(
-              "relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+              "chamfer relative whitespace-nowrap px-3.5 py-1.5 font-hud text-[0.78rem] font-semibold uppercase tracking-[0.05em] transition-colors [--cut:6px]",
               on ? "text-night" : "text-text/70 hover:text-chalk",
             )}
           >
             {on ? (
-              <motion.span layoutId={`seg-${id}`} className="absolute inset-0 rounded-full bg-volt" transition={{ type: "spring", stiffness: 420, damping: 34 }} aria-hidden />
+              <motion.span layoutId={`seg-${id}`} className="chamfer absolute inset-0 bg-volt [--cut:6px]" transition={{ type: "spring", stiffness: 420, damping: 34 }} aria-hidden />
             ) : null}
             <span className="relative inline-flex items-center gap-1.5">{o.label}</span>
           </button>

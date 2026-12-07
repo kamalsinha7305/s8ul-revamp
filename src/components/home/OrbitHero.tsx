@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { GameEmblem } from "@/components/brand/GameEmblem";
 import { Rocket } from "@/components/brand/Rocket";
-import { Circle, Note } from "@/components/sketch/Doodles";
+import { Note } from "@/components/sketch/Doodles";
 import { HERO_IMAGE_URL, LOGO_URL } from "@/data/site";
 
 export interface OrbitItem {
@@ -20,11 +20,10 @@ interface Ring {
   speed: number; // radians per second; negative runs the other way
 }
 
-const RINGS: Ring[] = [
-  { rx: 46, ry: 16, tilt: -11, speed: 0.13 },
-  { rx: 33, ry: 11.5, tilt: 15, speed: -0.18 },
-];
-const ROCKET_RING: Ring = { rx: 40, ry: 25, tilt: 36, speed: 0.42 };
+// One calm ring with the flagship divisions; the rest live on the esports page.
+const RINGS: Ring[] = [{ rx: 44, ry: 15, tilt: -10, speed: 0.1 }];
+const ROCKET_RING: Ring = { rx: 38, ry: 24, tilt: 34, speed: 0.36 };
+const FEATURED = 6;
 
 function onRing(r: Ring, theta: number) {
   const t = (r.tilt * Math.PI) / 180;
@@ -45,8 +44,8 @@ function onRing(r: Ring, theta: number) {
 function itemStyle(x: number, y: number, depth: number, rotate = 0) {
   const k = (depth + 1) / 2;
   return {
-    transform: `translate(${x.toFixed(2)}cqw, ${y.toFixed(2)}cqh) translate(-50%, -50%) scale(${(0.58 + 0.42 * k).toFixed(3)}) rotate(${rotate.toFixed(1)}deg)`,
-    opacity: (0.35 + 0.65 * k).toFixed(3),
+    transform: `translate(${x.toFixed(2)}cqw, ${y.toFixed(2)}cqh) translate(-50%, -50%) scale(${(0.74 + 0.26 * k).toFixed(3)}) rotate(${rotate.toFixed(1)}deg)`,
+    opacity: (0.5 + 0.5 * k).toFixed(3),
     zIndex: String(20 + Math.round(depth * 9)),
   };
 }
@@ -62,7 +61,7 @@ function frontArc(r: Ring) {
 }
 
 /**
- * Hero visual: the S8UL crest with every division's emblem orbiting it on two tilted rings,
+ * Hero visual: the S8UL crest with the flagship divisions' emblems orbiting it on one tilted ring,
  * and the rocket on a faster orbit of its own. Leans toward the mouse. Static for reduced motion.
  */
 export function OrbitHero({ items }: { items: OrbitItem[] }) {
@@ -70,13 +69,9 @@ export function OrbitHero({ items }: { items: OrbitItem[] }) {
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const rocketRef = useRef<HTMLDivElement>(null);
 
-  // Split the emblems between the two rings and space them evenly.
-  const placed = items.map((item, i) => {
-    const ring = i % 2;
-    const onThis = items.filter((_, j) => j % 2 === ring).length;
-    const slot = Math.floor(i / 2);
-    return { item, ring, phase: (slot / onThis) * Math.PI * 2 + ring * 0.4 };
-  });
+  // The first few divisions (the data is ordered flagship first), spaced evenly round the ring.
+  const shown = items.slice(0, FEATURED);
+  const placed = shown.map((item, i) => ({ item, ring: 0, phase: (i / shown.length) * Math.PI * 2 + 0.3 }));
   const rocketStart = onRing(ROCKET_RING, 2.2);
 
   useEffect(() => {
@@ -150,7 +145,6 @@ export function OrbitHero({ items }: { items: OrbitItem[] }) {
         <div ref={stage} className="relative aspect-square w-full [container-type:size]" aria-hidden>
           {/* Glow and rings */}
           <div className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgb(197_245_54/0.2),transparent_68%)] blur-2xl" />
-          <div className="absolute inset-[30%] animate-spin-slow rounded-full border border-dashed border-chalk/20" />
           <svg viewBox="0 0 100 100" className="absolute inset-0 size-full overflow-visible" style={{ zIndex: 5 }}>
             {RINGS.map((r, i) => (
               <ellipse
@@ -162,7 +156,7 @@ export function OrbitHero({ items }: { items: OrbitItem[] }) {
                 transform={`rotate(${r.tilt} 50 50)`}
                 fill="none"
                 stroke="var(--color-chalk)"
-                strokeOpacity={0.16}
+                strokeOpacity={0.14}
                 strokeWidth={1.2}
                 vectorEffect="non-scaling-stroke"
               />
@@ -175,7 +169,7 @@ export function OrbitHero({ items }: { items: OrbitItem[] }) {
               transform={`rotate(${ROCKET_RING.tilt} 50 50)`}
               fill="none"
               stroke="var(--color-neon)"
-              strokeOpacity={0.3}
+              strokeOpacity={0.22}
               strokeWidth={1.4}
               strokeDasharray="1 10"
               strokeLinecap="round"
@@ -186,7 +180,6 @@ export function OrbitHero({ items }: { items: OrbitItem[] }) {
 
           {/* The crest */}
           <div className="absolute left-1/2 top-1/2 w-[29%] -translate-x-1/2 -translate-y-1/2" style={{ zIndex: 20 }}>
-            <Circle className="absolute -inset-x-[38%] -top-[22%] h-[66%] text-neon/50" delay={1.2} strokeWidth={1.6} />
             <div className="animate-float">
               <Image
                 src={LOGO_URL}
@@ -208,7 +201,7 @@ export function OrbitHero({ items }: { items: OrbitItem[] }) {
                 transform={`rotate(${r.tilt} 50 50)`}
                 fill="none"
                 stroke="var(--color-chalk)"
-                strokeOpacity={0.3}
+                strokeOpacity={0.24}
                 strokeWidth={1.3}
                 vectorEffect="non-scaling-stroke"
               />
@@ -227,11 +220,7 @@ export function OrbitHero({ items }: { items: OrbitItem[] }) {
                 className="absolute left-0 top-0 will-change-transform"
                 style={itemStyle(pt.x, pt.y, pt.depth)}
               >
-                <span
-                  className={`grid place-items-center rounded-full bg-panel-2 text-chalk shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.12),0_10px_24px_-10px_var(--shade)] ${
-                    p.ring === 0 ? "size-[11.5cqw]" : "size-[9.5cqw]"
-                  }`}
-                >
+                <span className="grid size-[11cqw] place-items-center rounded-full bg-panel-2 text-chalk shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.12),0_10px_24px_-10px_var(--shade)]">
                   <GameEmblem game={p.item.id} accent={p.item.accent} className="size-[64%]" />
                 </span>
               </div>
@@ -249,7 +238,7 @@ export function OrbitHero({ items }: { items: OrbitItem[] }) {
       </div>
 
       <Note className="absolute right-0 top-[2%] z-40 text-2xl sm:text-[1.65rem]" rotate={5} arrow="down" arrowClassName="h-12 w-8 -mb-10" delay={1.4}>
-        {items.length} divisions in orbit
+        the flagship {shown.length}, in orbit
       </Note>
 
       {/* Polaroid of the BMSD 2026 champions */}

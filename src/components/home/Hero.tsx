@@ -48,14 +48,17 @@ export function Hero({
 
       <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-4 pb-24 pt-10 sm:px-6 md:pt-14 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.06fr_0.94fr] lg:gap-6 lg:pb-16">
         <div className="relative z-10">
-          <Link
-            href="/hall-of-fame"
-            className="group inline-flex items-center gap-2.5 rounded-full bg-chalk/[0.04] py-1.5 pl-1.5 pr-4 text-sm text-text/80 shadow-[inset_0_0_0_1px_rgb(var(--fg)/0.1)] backdrop-blur transition hover:bg-chalk/[0.07] hover:text-chalk"
-          >
-            <span className="rounded-full bg-volt px-2 py-0.5 font-mono text-[0.62rem] font-bold uppercase tracking-wider text-night">2026</span>
-            BGIS &amp; BMSD champions · PMGC Grand Finals
-            <span className="transition-transform group-hover:translate-x-0.5" aria-hidden>
-              →
+          {/* A plain notebook kicker, like the section headings: year, rule, news */}
+          <Link href="/hall-of-fame" className="kicker group !items-baseline hover:!text-chalk">
+            <span className="kicker-num shrink-0">2026</span>
+            <span className="kicker-rule shrink-0 self-center" aria-hidden />
+            <span className="min-w-0 leading-relaxed">
+              <span className="bg-[linear-gradient(var(--color-neon),var(--color-neon))] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
+                BGIS &amp; BMSD champions · PMGC Grand Finals
+              </span>
+              <span className="ml-2 inline-block transition-transform group-hover:translate-x-1" aria-hidden>
+                →
+              </span>
             </span>
           </Link>
 

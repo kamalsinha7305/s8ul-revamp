@@ -146,7 +146,7 @@ export default function EsportsPage() {
         <p className="kicker mb-6">
           <span className="kicker-num">{DIVISIONS.length}</span>
           <span className="kicker-rule" aria-hidden />
-          Divisions
+          Squad select
         </p>
         <EsportsBrowser />
         <p className="mt-8 text-xs text-mute">
@@ -154,7 +154,7 @@ export default function EsportsPage() {
           <a href={ESPORTS_SOURCE} target="_blank" rel="noreferrer" className="underline decoration-dotted hover:text-neon">
             Wikipedia
           </a>
-          . Rosters change often, so each card shows its date.
+          . Rosters change often, so each squad shows its date.
         </p>
       </section>
     </>
