@@ -110,15 +110,6 @@
     transform: translateX(4px);
   }
 }
-@keyframes nudge-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(5px);
-  }
-}
 @keyframes wiggle {
   0%,
   100% {

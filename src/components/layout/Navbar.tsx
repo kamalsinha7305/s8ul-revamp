@@ -180,7 +180,7 @@ export function Navbar() {
         {open ? (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-x-0 bottom-0 top-24 z-40 overflow-y-auto bg-ink/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-25 z-40 overflow-y-auto bg-ink/95 backdrop-blur-xl lg:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}

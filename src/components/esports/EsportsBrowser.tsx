@@ -20,11 +20,6 @@ function Dossier({ d, index, total, onStep }: { d: Division; index: number; tota
       <SketchFrame radius={28} seed={`dossier-${d.id}`} className="text-chalk/25" />
       <span className="tape -top-3 left-14 -rotate-6" aria-hidden />
       <span className="tape -top-3 right-14 rotate-[5deg]" aria-hidden />
-      <div
-        className="pointer-events-none absolute -right-16 -top-16 size-72 rounded-full opacity-25 blur-3xl"
-        style={{ background: d.accent }}
-        aria-hidden
-      />
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div

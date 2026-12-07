@@ -46,7 +46,7 @@ export function Hero({
     <section className="relative isolate overflow-x-clip">
       <Starfield density={0.55} className="-z-10 opacity-70 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
 
-      <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-4 pb-24 pt-10 sm:px-6 md:pt-14 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.06fr_0.94fr] lg:gap-6 lg:pb-16">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-4 pb-24 pt-10 sm:px-6 md:pt-14 lg:min-h-[calc(100svh-6.25rem)] lg:grid-cols-[1.06fr_0.94fr] lg:gap-6 lg:pb-16">
         <div className="relative z-10">
           {/* A plain notebook kicker, like the section headings: year, rule, news */}
           <Link href="/hall-of-fame" className="kicker group !items-baseline hover:!text-chalk">
@@ -100,13 +100,6 @@ export function Hero({
         </div>
 
         <OrbitHero items={orbit} />
-      </div>
-
-      <div className="label pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex" aria-hidden>
-        <span className="relative block h-8 w-5 rounded-full border border-chalk/25">
-          <span className="absolute left-1/2 top-1.5 h-1.5 w-0.5 -translate-x-1/2 animate-[nudge-y_1.6s_ease-in-out_infinite] rounded-full bg-neon" />
-        </span>
-        scroll
       </div>
     </section>
   );
