@@ -548,13 +548,28 @@ html.lenis body {
   /* Variable fonts draw glyphs from overlapping shapes, so a plain stroke shows lines inside the
      letters. Painting the fill over the stroke hides those; the stroke is doubled to make up for it. */
   .text-outline {
-    -webkit-text-stroke: 3px rgb(var(--fg) / 0.22);
+    -webkit-text-stroke: 3px rgb(var(--fg) / 0.3);
     color: var(--outline-fill, var(--color-ink));
     paint-order: stroke fill;
   }
   /* A pencil line on paper needs more weight than chalk on the board to read the same */
   [data-theme="light"] .text-outline {
     -webkit-text-stroke-color: rgb(var(--fg) / 0.4);
+  }
+  /* Footer wordmark: the 8 is outlined in lime and shaded in with pencil hatching (see Footer.tsx) */
+  .wordmark-8 {
+    -webkit-text-stroke-color: var(--color-neon);
+  }
+  .wordmark-8-hatch {
+    --hatch: color-mix(in oklab, var(--color-volt) 72%, transparent);
+    color: transparent;
+    -webkit-text-stroke: 0;
+    background-image: repeating-linear-gradient(-55deg, var(--hatch) 0 0.008em, transparent 0.008em 0.028em);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  [data-theme="light"] .wordmark-8-hatch {
+    --hatch: color-mix(in oklab, color-mix(in oklab, var(--color-volt) 65%, var(--color-neon)) 70%, transparent);
   }
 
   /* A strip of masking tape (sketchbook polaroids) */
